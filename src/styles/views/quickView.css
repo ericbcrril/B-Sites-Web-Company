@@ -59,7 +59,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: rgb(40, 11, 11);
+    background-color: #333;
     color: white;
     font-weight: bold;
     padding: 10px 10px 10px 20px;
@@ -94,7 +94,7 @@
 }
 
 /*Tablet portrait*/
-@media (min-width: 451px) and (max-width: 1024px) and (min-height: 720px) {
+@media (min-width: 482px) and (max-width: 1024px) and (min-height: 720px) {
     /*Menu*/
     .menu-container-quickView {
         width: 100%;
@@ -105,7 +105,7 @@
 }
 
 /*Mobile Portrait*/
-@media (max-width: 450px) {
+@media (max-width: 482px) {
     /*Menu*/
     .menu-container-quickView {
         width: 100%;
@@ -116,7 +116,7 @@
 }
 
 /*Mobile Landscape*/
-@media (max-height: 450px) and (orientation: landscape) {
+@media (max-height: 482px) and (orientation: landscape) {
     /*Menu*/
     .menu-container-quickView {
         width: 50%;

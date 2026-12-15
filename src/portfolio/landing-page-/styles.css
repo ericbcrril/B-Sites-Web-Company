@@ -296,40 +296,25 @@ footer {
  /* --- Responsividad --- */
   
   /* Tablet portrait */
-  @media (min-width: 451px) and (max-width: 1024px) and (min-height: 720px) {
+  @media (min-width: 482px) and (max-width: 1024px) and (min-height: 720px) {
     
   }
   
   /* Mobile Portrait */
-  @media (max-width: 450px) {
+  @media (max-width: 482px) {
    
     header .logo {
         display: none;
     }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 20px;
-      font-size: 1em;
-    }
-    
-    nav a {
-      text-decoration: none;
-      color: white;
-      font-weight: bold;
-      font-size: x-small;
-      transition: color var(--transition-speed);
-    }
-    
-    nav a:hover {
-      color: var(--light-color);
+    .hero {
+      margin-top: 0;
     }
 
   }
   
   /* Mobile Landscape */
-  @media (max-height: 450px) and (orientation: landscape) {
+  @media (max-height: 482px) and (orientation: landscape) {
     
   }
   

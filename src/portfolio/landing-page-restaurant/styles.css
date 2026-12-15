@@ -198,7 +198,7 @@
   /* --- Responsividad --- */
   
   /* Tablet portrait */
-  @media (min-width: 451px) and (max-width: 1024px) and (min-height: 720px) {
+  @media (min-width: 482px) and (max-width: 1024px) and (min-height: 720px) {
     .header-section {
       min-height: 250px;
       padding: 50px 10px;
@@ -218,7 +218,7 @@
   }
   
   /* Mobile Portrait */
-  @media (max-width: 450px) {
+  @media (max-width: 482px) {
     header {
       padding: 60px 10px;
     }
@@ -241,7 +241,7 @@
   }
   
   /* Mobile Landscape */
-  @media (max-height: 450px) and (orientation: landscape) {
+  @media (max-height: 482px) and (orientation: landscape) {
     header {
       padding: 40px 10px;
     }

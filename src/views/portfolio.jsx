@@ -1,133 +1,91 @@
 import '../styles/views/portfolio.css';
-//import Footer from '../components/misc/footer';
 import Exit from '../components/misc/backToTheMainWeb';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { TbZoomReset, TbZoom } from "react-icons/tb";
 
 function Portfolio({ isMexico }) {
 
-    const navigate = useNavigate();
+    const data = require('../data/portfolio.json');
+    const [proyects, setProyects] = useState(data);
+
+    function search(event) {
+
+      event.preventDefault();
+      let search = event.target.input.value;
+
+      setProyects(Object.fromEntries(
+        Object.entries(proyects).filter(
+          ([key, proyect]) => proyect.name.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^\w\s]/g, "").includes(search)
+        )
+      )
+    )
+
+    //console.log(search);
+    //console.log(proyects);
+
+    return null;
+      
+    }
+
+    function filter(filter){
+
+      setProyects(Object.fromEntries(
+        Object.entries(data).filter(
+          ([key, proyect]) => proyect.type.includes(filter)
+        )
+      )
+    )
+
+    return null;
+
+    }
 
     return(<>
-    <body>
 
         <Exit />
 
-        <section class="projects">
-            
-            <div className='projects-description' id='portafolio'>
-            <h2>Landing Page - ${isMexico ? "1500 MXN" : "79 USD"}</h2>
-                <p>¡Una manera rápida y clara de atraer clientes!</p>
-                <p style={{margin: 0, fontSize: 'x-small', marginTop: -5}}>(Proyectos demo)</p>
-            </div>
-            <div class="project-container">
-                <div class="card">
-                    <img src="images/logos/BSitesLogo00.webp" alt="Proyecto 1"/>
-                    <div class="card-content">
-                        <h3>El Sabor</h3>
-                        <p>Sitio para establecimiento de comida Mexicana.</p>
-                        <button onClick={ () => navigate('ElSabor') } class="btn">Ver Proyecto</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="images/logos/BSitesLogo00.webp" alt="Proyecto 2"/>
-                    <div class="card-content">
-                        <h3>Clínica medica</h3>
-                        <p>Sitio para Consultorio medico.</p>
-                        <button onClick={ () => navigate('Clinica') } class="btn">Ver Proyecto</button>
-                    </div>
-                </div>
-            </div><br />
+        <section class="container" id="projects">
+    <header class="projects-header">
+      <h2>Portafolio de Proyectos</h2>
+      <p>Explora nuestros desarrollos recientes en web y apps</p>
+    </header>
 
-            {/*
-            <div className='projects-description'>
-            <h2>Web Corporativa - ${isMexico ? "3499 MXN" : "179 USD"}</h2>
-                <p>Eleva la presencia de tu empresa o negocio.</p>
-            </div>
-            <div class="project-container">
-                <div class="card">
-                    <img src="images/resource/6463428.jpg" alt="Proyecto 3"/>
-                    <div class="card-content">
-                        <h3>Web Corporativa 1</h3>
-                        <p>Descripción breve del proyecto.</p>
-                        <button href="#" class="btn">Ver Proyecto</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="images/resource/6463428.jpg" alt="Proyecto 4"/>
-                    <div class="card-content">
-                        <h3>Web Corporativa 2</h3>
-                        <p>Descripción breve del proyecto.</p>
-                        <button href="#" class="btn">Ver Proyecto</button>
-                    </div>
-                </div>
-            </div><br />
+    <center>
+    <section>
+    <form onSubmit={search} id="search">
+      <input type="text" id="input" placeholder="Buscar proyectos..."/>
+      <button type='submit'><TbZoom /></button>
+      <button type='reset' onClick={() => setProyects(data)}><TbZoomReset /></button>
+    </form>
+    <div id="filters">
+      <button onClick={() => setProyects(data)}>Todos</button>
+      <button onClick={() => filter('web-site')}>Sitio Web</button>
+      <button onClick={() => filter('landing-page')}>Landing Page</button>
+      <button onClick={() => filter('demo')}>Demos</button>
+    </div>
+  </section>
+  </center>
 
-            <div className='projects-description'>
-            <h2>Tienda Online - ${isMexico ? "4499 MXN" : "249 USD"}</h2>
-                <p>Vende tus productos en línea con esta Web.</p>
-            </div>
-            <div class="project-container">
-                <div class="card">
-                    <img src="images/resource/6463428.jpg" alt="Proyecto 5"/>
-                    <div class="card-content">
-                        <h3>Tienda Online 1</h3>
-                        <p>Descripción breve del proyecto.</p>
-                        <button href="#" class="btn">Ver Proyecto</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="images/resource/6463428.jpg" alt="Proyecto 6"/>
-                    <div class="card-content">
-                        <h3>Tienda Online 2</h3>
-                        <p>Descripción breve del proyecto.</p>
-                        <button href="#" class="btn">Ver Proyecto</button>
-                    </div>
-                </div>
-            </div><br />
-            */}
+    <div class="projects-grid">
 
-            <div className='projects-description' >
-            <h2>Confían en nosotros</h2>
-                <p>Clientes que avalan nuestro compromiso y calidad. Descubre cómo hemos transformado sus ideas en proyectos exitosos.</p>
-            </div>
-            <div class="project-container">
-                <div class="card">
-                    <img src="https://turisticosbecerros.com/logo512.png" alt="Proyecto 5"/>
-                    <div class="card-content">
-                        <h3>Turísticos Becerros</h3>
-                        <p>Renta de autobuses para turismo a toda la república, 📍Guadalajara, Jalisco.</p>
-                        <button onClick={ () => window.open('https://turisticosbecerros.com') } class="btn">Visitar</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="https://elitespecialsolutions.com/logo512.png" alt="Proyecto 6"/>
-                    <div class="card-content">
-                        <h3>Elite Special Solutions</h3>
-                        <p>Conectando empresas con talento de primer nivel, Nicaragua y América Latina.</p>
-                        <button onClick={ () => window.open('https://elitespecialsolutions.com') } class="btn">Visitar</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="https://intext-estudio.netlify.app/logo512.png" alt="Proyecto 6"/>
-                    <div class="card-content">
-                        <h3>Intext Estudio</h3>
-                        <p>Remodelamos Tu Hogar. Para re-valorar tu patrimonio. Actual, único y a bajo costo.</p>
-                        <button onClick={ () => window.open('https://intext-estudio.netlify.app') } class="btn">Visitar</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="https://brujoleodantor.com/logo512.png" alt="Proyecto 6"/>
-                    <div class="card-content">
-                        <h3>Ougan Brujo Leo</h3>
-                        <p>Trabajos espirituales, respaldados por resultados comprobados.</p>
-                        <button onClick={ () => window.open('https://brujoleodantor.com') } class="btn">Visitar</button>
-                    </div>
-                </div>
-            </div><br />
-        </section>
+      {Object.values(proyects).map((proyect, index) => (
+        <div class="project-card">
+        <img src={`images/proyects-previews/${proyect.image}`} alt={`Proyecto ${index}`} draggable={false}/>
+        <div class="project-content">
+          <h3>{proyect.name}</h3>
+          <p>{proyect.description}</p>
+          <button onClick={ () => window.open(proyect.url) } class="btn">Visitar</button>
+        </div>
+      </div>
+      )
+      )}
 
+    </div>
+  </section>
 
-    </body>
+  <footer className='footer2'>
+    <p>&copy; Copyright 2025 Web Developed by <strong>B-Sites</strong></p>
+  </footer>
 
     </>);
 }

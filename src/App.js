@@ -2,6 +2,10 @@ import "./App.css";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { Suspense, lazy, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Toaster } from "sonner";
+
+
+import ScrollToTop from "./components/misc/scrollTop";
 
 // Vistas
 import View404 from "./views/misc/404";
@@ -13,12 +17,14 @@ import QuickView from "./views/quickView";
 const ElSabor = lazy(() => import("./portfolio/landing-page-restaurant"));
 const Index = lazy(() => import("./portfolio/landing-page-/index"));
 const Portfolio = lazy(() => import("./views/portfolio"));
+const Customers = lazy(() => import("./views/customers"));
 
-const pageVariants = {
-  initial: { opacity: 0, x: -50 },
-  animate: { opacity: 1, x: 0, transition: { duration: 0.5 } },
-  exit: { opacity: 0, x: 50, transition: { duration: 0.3 } },
-};
+// Suscripciones
+const HOST01 = lazy(() => import("./views/suscripciones/HOST01"));
+
+
+
+const pageVariants = require("./animation/pages").pageVariants;
 
 function AnimatedRoutes({ isMexico }) {
   const location = useLocation();
@@ -44,7 +50,15 @@ function AnimatedRoutes({ isMexico }) {
           }
         />
         <Route
-          path="/Inicio"
+          path="/desarrollo-web-guadalajara"
+          element={
+            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
+              <Home isMexico={isMexico} />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/inicio"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
               <QuickView />
@@ -52,18 +66,26 @@ function AnimatedRoutes({ isMexico }) {
           }
         />
         <Route
-          path="/Portafolio"
+          path="/portafolio"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
               <Portfolio isMexico={isMexico} />
             </motion.div>
           }
         />
+        <Route
+          path="/clientes"
+          element={
+            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
+              <Customers />
+            </motion.div>
+          }
+        />
 
-        {/*#region Portafolio*/}
+        {/* region Portafolio */}
 
         <Route
-          path="/Portafolio/ElSabor"
+          path="/portafolio/ElSabor"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
               <ElSabor />
@@ -72,13 +94,24 @@ function AnimatedRoutes({ isMexico }) {
           />
           
         <Route
-          path="/Portafolio/Clinica"
+          path="/portafolio/Clinica"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
               <Index />
             </motion.div>
           }
         />
+
+        {/* region Suscripciones */}
+
+        <Route
+          path="/HOST01"
+          element={
+            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
+              <HOST01 />
+            </motion.div>
+          }
+          />
       </Routes>
     </AnimatePresence>
     </Suspense>
@@ -102,6 +135,8 @@ function App() {
 
   return (
     <Router>
+      <Toaster position="bottom-left" />
+      <ScrollToTop />
       <AnimatedRoutes isMexico={isMexico} />
     </Router>
   );

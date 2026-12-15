@@ -304,18 +304,18 @@ footer {
 }
 
 /* Responsividad */
-@media (max-width: 450px) {
-  header .logo {
-    display: none;
+ /* Mobile Portrait */
+  @media (max-width: 482px) {
+   
+    header .logo {
+        display: none;
+    }
+
+    .hero {
+      margin-top: 0;
+    }
+
   }
-  nav ul {
-    gap: 20px;
-    font-size: 1em;
-  }
-  nav a {
-    font-size: x-small;
-  }
-}
 `}
         </style>
       </head>
