@@ -9,6 +9,8 @@ import img0 from './images/mexican-style.webp';
 import img1 from './images/clipboard-mexican-dishes.webp';
 import menuImg from './images/Menu.webp';
 
+const externalLinks = require("../../data/externalLinks.json");
+
 function Index() {
     const menu = useRef(null);
     const [isOpen, setIsOpen] = useState(false);
@@ -231,7 +233,7 @@ function Index() {
                     }
                     
                     /* --- Responsividad --- */
-                    @media (min-width: 451px) and (max-width: 1024px) and (min-height: 720px) {
+                    @media (min-width: 482px) and (max-width: 1024px) and (min-height: 720px) {
                         .header-section {
                         min-height: 250px;
                         padding: 50px 10px;
@@ -250,7 +252,7 @@ function Index() {
                         }
                     }
                     
-                    @media (max-width: 450px) {
+                    @media (max-width: 482px) {
                         header {
                         padding: 60px 10px;
                         }
@@ -272,7 +274,7 @@ function Index() {
                         }
                     }
                     
-                    @media (max-height: 450px) and (orientation: landscape) {
+                    @media (max-height: 482px) and (orientation: landscape) {
                         header {
                         padding: 40px 10px;
                         }
@@ -397,7 +399,7 @@ function Index() {
                 <p>Email: info@elsabor.com | Tel: +34 123 456 789</p><br />
                 <motion.button 
                     className='btn' 
-                    onClick={() => window.open(`https://wa.me/+523841177360`)}
+                    onClick={() => window.open(externalLinks.whatsapp)}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                 >
@@ -411,10 +413,10 @@ function Index() {
                     Síguenos en nuestras redes sociales:
                 </div>
                 <div style={{ marginBottom: '10px' }}>
-                    <a href='#facebook' onClick={() => window.open("https://www.facebook.com/profile.php?id=61569565533751")}>
+                    <a href='#facebook' onClick={() => window.open(externalLinks.whatsapp)}>
                         <FaFacebookSquare size={28} style={{ margin: '0 10px' }} className='facebook-icon'/>                        
                         </a>
-                        <a href='#instagram' onClick={() => window.open('https://www.instagram.com/b.sites.company/')}>
+                        <a href='#instagram' onClick={() => window.open(externalLinks.instagram)}>
                             <FaInstagram size={28} style={{ margin: '0 10px' }} className='instagram-icon'/>                        
                         </a>
                 </div>
@@ -422,7 +424,7 @@ function Index() {
                     <a style={{ textDecoration: 'none', fontSize: 'small', margin: '0 10px' }} href="http://www.freepik.com" target="_blank" rel="noopener noreferrer">
                         Images Designed by Freepik
                     </a><br />
-                    <a style={{ whiteSpace: 'nowrap', fontSize: 'small', margin: '0 10px' }} href="https://bsitescomp.com" target="_blank" rel="noopener noreferrer">
+                    <a style={{ whiteSpace: 'nowrap', fontSize: 'small', margin: '0 10px' }} href={externalLinks.webPage} target="_blank" rel="noopener noreferrer">
                         &copy; Copyright 2025 Web Designed and Developed by B-Sites
                     </a>
                 </div>

@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom";
 //Icons
 import { GrFormNextLink } from "react-icons/gr";
-import { FaFacebookSquare, FaInstagram } from 'react-icons/fa';
+import { FaFacebookSquare, FaInstagram, FaYoutube } from 'react-icons/fa';
 import { FaShop } from 'react-icons/fa6';
 //Styles
 import '../styles/views/quickView.css';
+
+const externalLinks = require("../data/externalLinks.json");
 
 function QuickView() {
     const navigate = useNavigate();
@@ -24,23 +26,26 @@ function QuickView() {
                                     <p>Sitio Web</p>
                                     <GrFormNextLink />
                                 </div>
-                                <div className="opt-menu-quickView" onClick={() => window.open('https://wa.me/+523841177360')}>
+                                <div className="opt-menu-quickView" onClick={() => window.open(externalLinks.whatsapp)}>
                                     <p>Contacto</p>
                                     <GrFormNextLink />
                                 </div>
                             </div>
 
                             <div className="menu-footer-quickView">
-                                <a href='#facebook' onClick={() => window.open("https://www.facebook.com/profile.php?id=61569565533751")}>
+                                <a href='#facebook' onClick={() => window.open(externalLinks.facebbook)}>
                                 <FaFacebookSquare size={28} className='facebook-icon'/>                        
                                 </a>
-                                <a href='#GoogleBusiness' onClick={() => window.open("https://www.facebook.com/profile.php?id=61569565533751")}>
+                                <a href='#GoogleBusiness' onClick={() => window.open(externalLinks.googleBusiness)}>
                                 <FaShop size={28} className='google-icon'/>                        
                                 </a>
-                                <a href='#instagram' onClick={() => window.open('https://www.instagram.com/b.sites.company/')}>
+                                <a href='#Youtube' onClick={() => window.open(externalLinks.youtube)}>
+                                <FaYoutube size={30} className='youtube-icon'/>                        
+                                </a>
+                                <a href='#instagram' onClick={() => window.open(externalLinks.instagram)}>
                                     <FaInstagram size={28} className='instagram-icon'/>                        
                                 </a>
-                                <p>Redes</p>
+                                <p>Visítenos</p>
                             </div>
             </section>
             

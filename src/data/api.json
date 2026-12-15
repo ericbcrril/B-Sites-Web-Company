@@ -1,0 +1,14 @@
+{
+  "production": {
+    "apiEndpoint": "https://api.bsitescomp.com",
+    "apiEndpointCustomersAccounts": "https://api.bsitescomp.com/api/bsites/customers-accounts/"
+  },
+
+  "local": {
+    "apiEndpoint": "http://localhost:5000",
+    "apiEndpointCustomersAccounts": "http://localhost:5000/api/bsites/customers-accounts/"
+  },
+
+  "current": "https://api.bsitescomp.com"
+
+}

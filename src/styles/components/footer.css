@@ -110,8 +110,51 @@ footer{
 }
 
 /*Mobiles Landscape*/
-@media (max-height: 450px) and (orientation: landscape) {
+@media (max-height: 482px) and (orientation: landscape) {
     .footer-div0 section {
         margin: 30px;
     }
-  }
+}
+
+/* Tooltips personalizados - No afectan el layout */
+[title] {
+  position: relative;
+  cursor: help;
+}
+
+[title]::before {
+  content: attr(title);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+[title]::after {
+  content: '';
+  position: absolute;
+  bottom: 115%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+[title]:hover::before,
+[title]:hover::after {
+  opacity: 1;
+}

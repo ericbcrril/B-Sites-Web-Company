@@ -1,51 +1,118 @@
-//Pie de pagina 
+import { FaFacebookSquare, FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaShop } from "react-icons/fa6";
+import "../../styles/components/footer.css";
 
-import { motion } from 'framer-motion';
-import { FaFacebookSquare, FaInstagram } from 'react-icons/fa';
-import { FaShop } from 'react-icons/fa6';
+const data = require("../../data/data.json");
+const externalLinks = require("../../data/externalLinks.json");
 
-function Footer(){
-    return(
-        <motion.footer initial={{ y: 150 }} whileInView={{ y: 0 }} transition={{ duration: 1, ease: 'easeInOut' }}>
-            <div className="footer-div0" >
+function Footer() {
+  return (
+    <footer
+      className=".footer2"
+      role="contentinfo"
+      initial={{ y: 150 }}
+      whileInView={{ y: 0 }}
+      transition={{ duration: 1, ease: "easeInOut" }}
+    >
+      <div className="footer-div0">
+        <section>
+          <h2>Información</h2>
+          <a href="#about" title="Quiénes somos – B‑Sites">
+            Nosotros
+          </a>
+          <a href="#services" title="Nuestros servicios – B‑Sites">
+            Servicio
+          </a>
+          <a href="#pricing" title="Planes y precios – B‑Sites">
+            Costos
+          </a>
+          <a href="#hero" title="Inicio – B‑Sites">
+            Inicio
+          </a>
+        </section>
 
-                <section >
-                    <h2>Información</h2>
-                    <a href="#about" >Nosotros</a>
-                    <a href="#services" >Servicio</a>
-                    <a href="#pricing" >Costos</a>
-                    <a href="#hero" >Inicio</a>
-                </section>
-                
-                <section >
-                    <h2>Contacto</h2>
-                    <a href='https://wa.me/+523841177360'>+523841177360</a>
-                    <a href='mailto:contacto@bsitescomp.com'>contacto@bsitescomp.com</a>
-                </section>
+        <section>
+          <h2>Contacto</h2>
+          <a
+            href={externalLinks.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Enviar mensaje por WhatsApp"
+            title="Contáctanos por WhatsApp"
+          >
+            {data.PhoneNumber}
+          </a>
+          <a
+            href="mailto:contacto@bsitescomp.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Enviar correo electrónico"
+            title="Envíanos un email"
+          >
+            contacto@bsitescomp.com
+          </a>
+        </section>
 
-                <section id="redes">
-                    <h2>Visítenos</h2>
-                    <div style={{display: 'flex'}}>
-                        <a href='#facebook' onClick={() => window.open("https://www.facebook.com/profile.php?id=61569565533751")}>
-                        <FaFacebookSquare size={28} className='facebook-icon'/>                        
-                        </a>
-                        <a href='#googleBusiness' onClick={() => window.open('https://g.co/kgs/C3smwod')}>
-                            <FaShop size={28} className='google-icon'/>                        
-                        </a>
-                        <a href='#instagram' onClick={() => window.open('https://www.instagram.com/b.sites.company/')}>
-                            <FaInstagram size={28} className='instagram-icon'/>                        
-                        </a>
-                    </div>
-                </section>
+        <section id="redes">
+          <h2>Visítenos</h2>
+          <div style={{ display: "flex", gap: "1rem" }}>
+            <a
+              href={externalLinks.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="B‑Sites en Facebook"
+              title="Síguenos en Facebook"
+            >
+              <FaFacebookSquare size={28} />
+            </a>
+            <a
+              href={externalLinks.googleBusiness}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Opiniones en Google"
+              title="Lee nuestras reseñas en Google"
+            >
+              <FaShop size={28} />
+            </a>
+            <a
+              href={externalLinks.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="B‑Sites en YouTube"
+              title="Síguenos en YouTube"
+            >
+              <FaYoutube size={30} />
+            </a>
+            <a
+              href={externalLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="B‑Sites en Instagram"
+              title="Síguenos en Instagram"
+            >
+              <FaInstagram size={28} />
+            </a>
+          </div>
+        </section>
+      </div>
 
-            </div>
-            <hr />
-            <div className="footer-div1">
-                <p>©Copyright 2025 Web Designed and Develop by B-Sites</p>
-                <a style={{color: 'white', textDecoration: 'none'}} href="http://www.freepik.com">Images Designed by Freepik</a>
-            </div>
-        </motion.footer>
-    );
+      <hr />
+
+      <div className="footer-div1">
+        <p>
+          &copy; 2025 Web Developed by <strong>B‑Sites</strong>.
+        </p>
+        <a
+          href="http://www.freepik.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Créditos de imágenes design by Freepik"
+        >
+          Images Designed by Freepik
+        </a>
+      </div>
+    </footer>
+  );
 }
 
 export default Footer;
