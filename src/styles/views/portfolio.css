@@ -1,9 +1,9 @@
  /* Variables de color */
  :root {
-    --primary: #2E7D6B;
-    --text: #333;
-    --bg: #f9f9f9;
-    --card-bg: #fff;
+    --primary: #0F766E;
+    --text: #122629;
+    --bg: #F5F0E6;
+    --card-bg: #FFFDF8;
     --shadow: rgba(0,0,0,0.1);
   }
 
@@ -15,10 +15,8 @@
   body {
     font-family: 'Segoe UI', sans-serif;
     line-height: 1.6;
-    background-image: url(../../images/light_grey_dots_background.webp);
-    background-size: 20%;
-    background-repeat: repeat;
-    background-color: #f9f9f9;
+    background-image: none;
+    background-color: #F5F0E6;
     background-attachment: fixed;
   }
   a {
@@ -47,7 +45,7 @@
     border-radius: 20px;
     text-align: center;
     margin-bottom: 2rem;
-    background-color: white;
+    background-color: #FFFDF8;
     z-index: 99;
     margin-bottom: 5em;
     padding: 1em;
@@ -59,7 +57,7 @@
   }
   .projects-header p {
     font-size: 1rem;
-    color: #555;
+    color: #526A6D;
   }
 
   /*Filtrado*/
@@ -71,13 +69,13 @@
     padding: .5em .5em .5em .8em;
     font-size: 1.2em;
     border-radius: .5em 0em 0em .5em;
-    border: .5px solid #888;
-    width: 30em;
+    border: .5px solid #0B3B3E;
+    width: min(30em, calc(100vw - 8rem));
     height: 2em;
     margin: 0em 0em 1em 2em;
     font-family: monospace;
-    background-color: white;
-    color: #333;
+    background-color: #FFFDF8;
+    color: #122629;
   }
 
   #search button:nth-child(2) {
@@ -104,14 +102,14 @@
   }
 
   #filters button {
-    margin: 0em .5em 3em .5em;
-    background-color: #f9f9f9;
-    color: rgb(40, 121, 125);
-    border: 1px solid rgb(40, 121, 125);
+    margin: 0em .5em 2em .5em;
+    background-color: #F5F0E6;
+    color: #0F766E;
+    border: 1px solid #0F766E;
     padding: .5em;
   }
   #filters button:hover{
-    background-color: rgb(40, 121, 125);
+    background-color: #0F766E;
     color: white;
     scale: 1;
     transform: translateY(0);
@@ -120,22 +118,22 @@
   /* Grid de tarjetas */
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 1.5rem;
   }
 
   @keyframes card-appear {
-    form{
+    from {
       scale: 0;
     }
-    to{
+    to {
       scale: 1;
     }
   }
 
   /* Tarjeta de proyecto */
   .project-card {
-    border-top: 5px solid rgb(40, 121, 125);
+    border-top: 5px solid #0F766E;
     background: var(--card-bg);
     border-radius: 0.5rem;
     overflow: hidden;
@@ -143,7 +141,7 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
-    max-width: 280px;
+    max-width: none;
     animation: card-appear both .2s linear;
     scale: 0;
   }
@@ -171,7 +169,7 @@
   .project-content p {
     flex: 1;
     font-size: 0.9rem;
-    color: #666;
+    color: #526A6D;
     margin-bottom: 1rem;
     hyphens: auto;
   }
@@ -179,14 +177,60 @@
 
   /* Footer simple */
   .footer2 {
-    background-color: transparent;
+    background-color: #041A1D;
     text-align: center;
     padding: 2rem 0;
     font-size: 1rem;
-    color: #333;
+    color: #F5F0E6;
   }
   .footer2 p {
+    white-space: normal;
+  }
+
+  /* Estado activo de filtros */
+  #filters button[aria-pressed="true"] {
+    background-color: #0F766E;
+    color: #FFFDF8;
+  }
+
+  /* Foco visible para teclado (sin subir especificidad) */
+  :where(a, button, input):focus-visible {
+    outline: 2px solid #F59E0B;
+    outline-offset: 3px;
+  }
+
+  /* Texto solo para lectores de pantalla */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+    border: 0;
+  }
+
+  /* Estado vacío de búsqueda */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #526A6D;
+    padding: 2rem 0;
+  }
+
+  /* Movimiento reducido */
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card:hover {
+      animation: none;
+      scale: 1;
+      transition: none;
+    }
+    .project-card:hover {
+      transform: none;
+    }
   }
 
     /*Tablets Portrait*/

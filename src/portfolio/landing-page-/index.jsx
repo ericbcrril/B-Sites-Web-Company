@@ -16,15 +16,15 @@ function Index() {
       <head>
         <title>Clínica VitalSalud | Salud y Bienestar</title>
         <link
-          href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
           rel="stylesheet"
         />
         <style>
           {`:root {
-  --primary-color: #2B6777;
-  --secondary-color: #0056b3;
-  --light-color: #f8f9fa;
-  --dark-color: #333;
+  --primary-color: #0F766E;
+  --secondary-color: #F59E0B;
+  --light-color: #F5F0E6;
+  --dark-color: #122629;
   --transition-speed: 0.3s;
 }
 
@@ -36,7 +36,7 @@ function Index() {
 }
 
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Inter', sans-serif;
   background-image: none;
   background-color: var(--light-color);
   color: var(--dark-color);
@@ -48,7 +48,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--primary-color);
+  background: #041A1D;
   padding: 15px 30px;
   position: fixed;
   width: 100%;
@@ -60,7 +60,7 @@ header {
 header .logo {
   font-size: 1.5em;
   font-weight: bold;
-  color: #fff;
+  color: #F5F0E6;
 }
 
 nav ul {
@@ -71,13 +71,13 @@ nav ul {
 
 nav a {
   text-decoration: none;
-  color: white;
+  color: #F5F0E6;
   font-weight: bold;
   transition: color var(--transition-speed);
 }
 
 nav a:hover {
-  color: var(--light-color);
+  color: #F59E0B;
 }
 
 /* Sección Hero */
@@ -112,20 +112,20 @@ nav a:hover {
 .hero h1 {
   font-size: 3em;
   margin-bottom: 20px;
-  color: #fff;
+  color: #FFFDF8;
 }
 
 .hero p {
   font-size: 1.2em;
   margin-bottom: 30px;
-  color: #fff;
+  color: #FFFDF8;
 }
 
 .btn {
   display: inline-block;
   padding: 12px 25px;
   background: var(--primary-color);
-  color: white;
+  color: #FFFDF8;
   text-decoration: none;
   border-radius: 80px;
   transition: all var(--transition-speed);
@@ -155,7 +155,7 @@ nav a:hover {
 }
 
 .card {
-  background: white;
+  background: #FFFDF8;
   padding: 30px 20px;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
@@ -202,7 +202,7 @@ nav a:hover {
   width: 100%;
   margin: 10px 0;
   padding: 15px;
-  border: 1px solid #ccc;
+  border: 1px solid #EADBC7;
   border-radius: 5px;
   font-size: 1em;
 }
@@ -224,7 +224,7 @@ nav a:hover {
 .horarios th, .horarios td {
   padding: 15px;
   text-align: center;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #EADBC7;
 }
 
 .horarios th {
@@ -546,10 +546,10 @@ footer {
             Síguenos en nuestras redes sociales:
           </div>
           <div style={{ marginBottom: '10px' }}>
-            <a href="#facebook" onClick={() => window.open("https://www.facebook.com/profile.php?id=61569565533751")}>
+            <a href="#facebook" onClick={() => window.open("https://www.facebook.com/BuboLabs")}>
               <FaFacebookSquare size={28} style={{ margin: '0 10px' }} className='facebook-icon' />
             </a>
-            <a href="#instagram" onClick={() => window.open('https://www.instagram.com/b.sites.company/')}>
+            <a href="#instagram" onClick={() => window.open('https://www.instagram.com/bubolabs.dev')}>
               <FaInstagram size={28} style={{ margin: '0 10px' }} className='instagram-icon' />
             </a>
           </div>
@@ -569,7 +569,7 @@ footer {
               target="_blank"
               rel="noopener noreferrer"
             >
-              &copy; Copyright 2025 Web Designed and Developed by B-Sites
+              &copy; Copyright {new Date().getFullYear()} Web Designed and Developed by BuboLabs
             </a>
           </div>
         </footer>

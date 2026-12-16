@@ -73,7 +73,7 @@ function Login({ setIsLoggedIn, setUser }) {
     >
       <Exit className="exit-btn" />
       <div className="login-section">
-        <img src="logo512.png" alt="" draggable={false} />
+        <img src="/bubolabs-icon.webp" alt="BuboLabs" draggable={false} />
         <h2>Accede a tu cuenta</h2>
         <form
           onScroll={(e) => e.preventDefault()}

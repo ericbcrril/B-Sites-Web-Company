@@ -7,16 +7,18 @@
     align-items: center;
     overflow: hidden;
     gap: 2em;
+    background: #0B3B3E;
+    color: #F5F0E6;
 }
 
 .section-404 img {
     width: 15rem;
-    border-radius: 50%;
+    border-radius: 0;
     pointer-events: none;
 }
 
 .section-404 h1 {
-    
+    font-family: "Sora", sans-serif;
 }
 
 .section-404 button {
@@ -29,4 +31,8 @@
 
 .section-404 button:hover svg{
     transform: translateX(-.5em);
+}
+
+.section-404 button {
+    background: #0F766E;
 }

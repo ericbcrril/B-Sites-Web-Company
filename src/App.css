@@ -1,10 +1,19 @@
 
 *{
- font-family: monospace; 
+ font-family: "Inter", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Sora", sans-serif;
 }
 
 button{
-  background-color: rgb(40, 121, 125);
+  background-color: #0F766E;
   color: #fff;
   padding: 0.8rem 1.5rem;
   border-radius: 8px;
@@ -20,7 +29,7 @@ button:active{
 }
 
 button:hover{
-  background-color: #333;
+  background-color: #041A1D;
   transform: translateY(5px);
   scale: 1.05;
   border: 1px solid white;
@@ -31,7 +40,7 @@ button:hover{
   top: auto;
   left: auto;
   transform: none;
-  background: rgb(40, 121, 125);
+  background: #0F766E;
   color: #fff;
   padding: 0.45rem 0.7rem;
   border-radius: 6px;
@@ -62,7 +71,7 @@ body{
 }
 
 .btn-back:hover {
-  background-color: #333;
+  background-color: #041A1D;
   scale: 1.1;
   padding-top: 2rem;
 }
@@ -97,7 +106,7 @@ body{
 /* Tidio */
 
 #button-body:hover {
-  background-color: #333 !important;
+  background-color: #041A1D !important;
 }
 
 /**/
@@ -128,7 +137,7 @@ body{
 }
 
 .App-link {
-  color: #61dafb;
+  color: #F59E0B;
 }
 
 @keyframes App-logo-spin {

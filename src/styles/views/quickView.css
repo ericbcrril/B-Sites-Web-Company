@@ -1,7 +1,3 @@
-* {
-    font-family: monospace;
-}
-
 /*Contenedor main*/
 .main-quickView {
     height: 100vh;
@@ -10,6 +6,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    background: #0B3B3E;
 }
 
 /*Menu*/
@@ -19,7 +16,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    background-color: white;
+    background-color: #F5F0E6;
     height: 90vh;
     width: 30vw;
     border-radius: 20px;
@@ -34,14 +31,14 @@
 }
 
 .menu-header-quickView img {
-    width: 25%;
-    border-radius: 50%;
-    cursor: none;
+    width: min(260px, 70%);
+    height: auto;
+    border-radius: 0;
     pointer-events: none;
 }
 
 .menu-header-quickView h1 {
-    color: #333;
+    color: #0B3B3E;
     font-size: x-large;
 }
 
@@ -59,7 +56,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #333;
+    background-color: #0F766E;
     color: white;
     font-weight: bold;
     padding: 10px 10px 10px 20px;
@@ -70,7 +67,7 @@
 }
 
 .opt-menu-quickView:hover {
-    scale: 1.2;
+    scale: 1.03;
     cursor: pointer;
 }
 
@@ -79,7 +76,7 @@
 }
 
 .opt-menu-quickView:hover p {
-    transform: translateX(60%);
+    transform: translateX(8px);
 }
 
 /*Menu Footer*/
@@ -89,8 +86,31 @@
 }
 
 .menu-footer-quickView a {
-    color: #333;
+    color: #0B3B3E;
     margin: 10px;
+}
+
+.menu-footer-quickView a:hover {
+    color: #F59E0B;
+}
+
+.menu-footer-quickView a:focus-visible {
+    outline: 2px solid #F59E0B;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .opt-menu-quickView,
+    .opt-menu-quickView p {
+        transition: none;
+    }
+    .opt-menu-quickView:hover {
+        scale: 1;
+    }
+    .opt-menu-quickView:hover p {
+        transform: none;
+    }
 }
 
 /*Tablet portrait*/

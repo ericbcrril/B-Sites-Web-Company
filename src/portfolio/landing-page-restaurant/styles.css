@@ -1,16 +1,16 @@
 /* Estilos generales */
 
   .html-landing-page-restaurant {
-    scrollbar-color: #e4007c #fff1e6; /* Color de la barra de desplazamiento */
+    scrollbar-color: #0F766E #F5F0E6;
     scrollbar-width: thin;
   }
   
   .body-landing-page-restaurant {
     margin: 0;
     font-family: 'Quicksand', sans-serif; /* Fuente principal */
-    background-color: #fff1e6;
+    background-color: #F5F0E6;
     background-image: none;
-    color: #333;
+    color: #122629;
     line-height: 1.6;
   }
   
@@ -69,7 +69,7 @@
   }
   
   nav a:hover {
-    color: #fff1e6;
+    color: #F59E0B;
   }
   
   /* --- Secciones de contenido --- */
@@ -83,7 +83,7 @@
   /* Títulos de sección */
   section h2 {
     font-family: 'Merriweather', serif;
-    color: #660033;
+    color: #0B3B3E;
     margin-bottom: 20px;
     font-size: x-large;
   }
@@ -123,7 +123,7 @@
   .btn {
     display: inline-block;
     padding: 12px 24px;
-    background: linear-gradient(90deg, #e4007c, #be046a);
+    background: #0F766E;
     color: #fff;
     margin-top: 20px;
     border-radius: 4px;
@@ -132,7 +132,7 @@
   
   .btn:hover {
     cursor: pointer;
-    background: linear-gradient(90deg, #be046a, #e4007c);
+    background: #F59E0B;
     transform: translateY(-2px);
   }
   
@@ -140,14 +140,14 @@
   .map-container {
     width: 100%;
     height: 400px;
-    border: 3px dashed #e4007c;
+    border: 3px dashed #0F766E;
     border-radius: 8px;
     box-shadow: 0 0 10px 1px black;
   }
 
   /* --- Pie de página con gradiente --- */
   footer {
-    background: linear-gradient(180deg, #e4007c, #be046a);
+    background: #041A1D;
     color: #fff;
     text-align: center;
     padding: 20px;
@@ -181,7 +181,7 @@
     left: 10px;
     font-size: 24px;
     cursor: pointer;
-    color: #660033;
+    color: #0B3B3E;
   }
   
   /* Contenedor de imagen dentro del diálogo */

@@ -8,7 +8,7 @@ function View() {
     const navigate = useNavigate();
 
     return (<section className="section-404">
-    <img src="images/logos/BSitesLogo00.webp" alt="logo" />
+    <img src="/bubolabs-icon.webp" alt="BuboLabs" />
     <h1>404 No encontrado</h1>
     <button onClick={() => navigate('/')}>
         <FaArrowLeft />

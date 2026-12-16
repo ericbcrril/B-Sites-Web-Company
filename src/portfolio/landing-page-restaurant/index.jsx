@@ -33,22 +33,22 @@ function Index() {
             <title>El Sabor</title>
             <link rel="preconnect" href="https://fonts.googleapis.com"/>
             <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin=""/>
-            <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"/>
+            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet"/>
             <style>
                 {`
                 /* Estilos generales */
 
                     .html-landing-page-restaurant {
-                        scrollbar-color: #e4007c #fff1e6; /* Color de la barra de desplazamiento */
+                        scrollbar-color: #0F766E #F5F0E6;
                         scrollbar-width: thin;
                     }
                     
                     .body-landing-page-restaurant {
                         margin: 0;
-                        font-family: 'Quicksand', sans-serif; /* Fuente principal */
-                        background-color: #fff1e6;
+                        font-family: 'Inter', sans-serif;
+                        background-color: #F5F0E6;
                         background-image: none;
-                        color: #333;
+                        color: #122629;
                         line-height: 1.6;
                     }
                     
@@ -67,7 +67,7 @@ function Index() {
                         min-height: 300px; /* Asegura altura en pantallas pequeñas */
                         padding: 100px 20px;
                         text-align: center;
-                        color: #fff;
+                        color: #F5F0E6;
                         position: relative;
                     }
                     
@@ -84,7 +84,7 @@ function Index() {
                     
                     /* Título principal */
                     .header-section h1 {
-                        font-family: 'Merriweather', serif; /* Fuente para títulos */
+                        font-family: 'Sora', sans-serif;
                         position: relative;
                         z-index: 1;
                         margin: 0;
@@ -102,12 +102,12 @@ function Index() {
                     nav a {
                         margin: 0 15px;
                         font-weight: 600;
-                        color: #fff;
+                        color: #F5F0E6;
                         transition: color 0.3s ease;
                     }
                     
                     nav a:hover {
-                        color: #fff1e6;
+                        color: #F59E0B;
                     }
                     
                     /* --- Secciones de contenido --- */
@@ -120,15 +120,15 @@ function Index() {
                     
                     /* Títulos de sección */
                     section h2 {
-                        font-family: 'Merriweather', serif;
-                        color: #660033;
+                        font-family: 'Sora', sans-serif;
+                        color: #0B3B3E;
                         margin-bottom: 20px;
                         font-size: x-large;
                     }
                     
                     /* Párrafos de sección */
                     section p {
-                        font-family: 'Quicksand', sans-serif;
+                        font-family: 'Inter', sans-serif;
                         margin-bottom: 20px;
                     }
                     
@@ -161,8 +161,8 @@ function Index() {
                     .btn {
                     display: inline-block;
                     padding: 12px 24px;
-                    background: linear-gradient(90deg, #e4007c, #be046a);
-                    color: white;
+                    background: #0F766E;
+                    color: #FFFDF8;
                     border-radius: 8px;
                     font-weight: bold;
                     transition: all 0.3s ease;
@@ -170,7 +170,7 @@ function Index() {
                     }
 
                     .btn:hover {
-                    background: linear-gradient(90deg, #be046a, #e4007c);
+                    background: #F59E0B;
                     transform: translateY(-3px);
                     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
                     }
@@ -179,15 +179,15 @@ function Index() {
                     .map-container {
                         width: 100%;
                         height: 400px;
-                        border: 3px dashed #e4007c;
+                        border: 3px dashed #0F766E;
                         border-radius: 8px;
                         box-shadow: 0 0 10px 1px black;
                     }
 
                     /* --- Pie de página con gradiente --- */
                     footer {
-                        background: linear-gradient(180deg, #e4007c, #be046a);
-                        color: #fff;
+                        background: #041A1D;
+                        color: #F5F0E6;
                         text-align: center;
                         padding: 20px;
                         border-top: 1px solid #e2e2e2;
@@ -218,7 +218,7 @@ function Index() {
                         left: 10px;
                         font-size: 24px;
                         cursor: pointer;
-                        color: #660033;
+                        color: #0B3B3E;
                     }
                     
                     /* Contenedor de imagen dentro del diálogo */
@@ -425,7 +425,7 @@ function Index() {
                         Images Designed by Freepik
                     </a><br />
                     <a style={{ whiteSpace: 'nowrap', fontSize: 'small', margin: '0 10px' }} href={externalLinks.webPage} target="_blank" rel="noopener noreferrer">
-                        &copy; Copyright 2025 Web Designed and Developed by B-Sites
+                        &copy; Copyright {new Date().getFullYear()} Web Designed and Developed by BuboLabs
                     </a>
                 </div>
             </footer>

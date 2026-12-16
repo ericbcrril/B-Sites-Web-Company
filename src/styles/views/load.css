@@ -8,11 +8,17 @@
     align-items: center;
     overflow: hidden;
     gap: 2em;
+    background: #0B3B3E;
+    color: #F5F0E6;
 }
 
 .section-load img{
     width: 15rem;
-    border-radius: 50%;
+    border-radius: 0;
     pointer-events: none;
     animation: App-logo-spin infinite 5s linear;
+}
+
+.section-load h1 {
+    font-family: "Sora", sans-serif;
 }

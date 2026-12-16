@@ -30,9 +30,6 @@ import {
   hasProfileChanged,
 } from "../../utils/validation";
 
-// Datos externos
-const data = require("../../data/data.json");
-
 const externalLinks = require("../../data/externalLinks.json");
 
 const pageVariants = require("../../animation/pages").pageVariants;
@@ -411,7 +408,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
             <img
               src={
                 projects[0]?.details?.image_preview ||
-                `${externalLinks.webPage}/logo512.png`
+                "/bubolabs-icon.webp"
               }
               alt="project-preview"
             />
@@ -527,7 +524,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                   <img
                     src={
                       project.details?.image_preview ||
-                      `${externalLinks.webPage}/logo512.png`
+                      "/bubolabs-icon.webp"
                     }
                     alt="project-preview"
                     loading="lazy"
@@ -695,7 +692,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
               <strong>Nombre completo:</strong>
               <input
                 type="text"
-                style={{ border: isUpdateState ? "none" : "1px solid #ccc" }}
+                style={{ border: isUpdateState ? "none" : "1px solid #EADBC7" }}
                 placeholder={user.full_name.first_name}
                 readOnly={isUpdateState}
                 aria-label="Primer nombre"
@@ -704,7 +701,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                 type="text"
                 placeholder={user.full_name.last_name}
                 readOnly={isUpdateState}
-                style={{ border: isUpdateState ? "none" : "1px solid #ccc" }}
+                style={{ border: isUpdateState ? "none" : "1px solid #EADBC7" }}
                 aria-label="Apellido"
               />
             </p>
@@ -714,7 +711,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                 type="email"
                 placeholder={user.contact?.email || "No proporcionado"}
                 readOnly={isUpdateState}
-                style={{ border: isUpdateState ? "none" : "1px solid #ccc" }}
+                style={{ border: isUpdateState ? "none" : "1px solid #EADBC7" }}
                 aria-label="Correo electrónico"
               />
             </p>
@@ -724,7 +721,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                 type="tel"
                 placeholder={user.contact?.phone || "No proporcionado"}
                 readOnly={isUpdateState}
-                style={{ border: isUpdateState ? "none" : "1px solid #ccc" }}
+                style={{ border: isUpdateState ? "none" : "1px solid #EADBC7" }}
                 aria-label="Teléfono"
               />
             </p>
@@ -756,12 +753,14 @@ function Panel({ user, setUser, setIsLoggedIn }) {
           <div className="support-info section-gs">
             <p>¿Necesitas ayuda? Contáctanos:</p>
             <p>
-              <strong>Email:</strong>
-              <a href={`mailto:${data.ContactEmail}`}> {data.ContactEmail}</a>
-            </p>
-            <p>
-              <strong>Teléfono:</strong>
-              <a href={`tel:${data.ContactNumber}`}> {data.PhoneNumber}</a>
+              <strong>WhatsApp:</strong>
+              <a
+                href={externalLinks.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {" "}+52 33 3626 5402
+              </a>
             </p>
             <p>
               <strong>Horario de atención:</strong> Lunes a Viernes, 9am - 6pm
@@ -782,15 +781,15 @@ function Panel({ user, setUser, setIsLoggedIn }) {
               style={{
                 marginTop: "2rem",
                 padding: "1.5rem",
-                backgroundColor: "#f5f5f5",
+                backgroundColor: "#F5F0E6",
                 borderRadius: "8px",
-                border: "1px solid #ddd",
+                border: "1px solid #EADBC7",
               }}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
             >
               <h3 style={{ marginTop: 0 }}>Cambiar Contraseña</h3>
-              <p style={{ color: "#666", fontSize: "0.9rem" }}>
+              <p style={{ color: "#526A6D", fontSize: "0.9rem" }}>
                 La contraseña debe contener al menos 8 caracteres, mayúscula, minúscula, número y carácter especial.
               </p>
               <form
@@ -810,7 +809,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                     style={{
                       width: "100%",
                       padding: "0.75rem",
-                      border: "1px solid #ccc",
+                      border: "1px solid #EADBC7",
                       borderRadius: "4px",
                       fontSize: "1rem",
                     }}
@@ -828,7 +827,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                     style={{
                       width: "100%",
                       padding: "0.75rem",
-                      border: "1px solid #ccc",
+                      border: "1px solid #EADBC7",
                       borderRadius: "4px",
                       fontSize: "1rem",
                     }}
@@ -846,7 +845,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                     style={{
                       width: "100%",
                       padding: "0.75rem",
-                      border: "1px solid #ccc",
+                      border: "1px solid #EADBC7",
                       borderRadius: "4px",
                       fontSize: "1rem",
                     }}
@@ -858,7 +857,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                     type="submit"
                     style={{
                       padding: "0.75rem 1.5rem",
-                      backgroundColor: "#4CAF50",
+                      backgroundColor: "#0F766E",
                       color: "white",
                       border: "none",
                       borderRadius: "4px",
@@ -872,8 +871,8 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                     onClick={() => setShowPasswordSection(false)}
                     style={{
                       padding: "0.75rem 1.5rem",
-                      backgroundColor: "#ccc",
-                      color: "#333",
+                      backgroundColor: "#EADBC7",
+                      color: "#122629",
                       border: "none",
                       borderRadius: "4px",
                       cursor: "pointer",
@@ -941,7 +940,7 @@ function Panel({ user, setUser, setIsLoggedIn }) {
                 }
                 style={{
                   padding: "0.75rem 1.5rem",
-                  backgroundColor: "#007bff",
+                  backgroundColor: "#0F766E",
                   color: "white",
                   border: "none",
                   borderRadius: "4px",

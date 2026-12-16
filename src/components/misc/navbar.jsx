@@ -1,28 +1,22 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa6";
 import "../../styles/components/navbar.css";
 
 const externalLinks = require("../../data/externalLinks.json");
 
 function Navbar() {
   const [hidden, setHidden] = useState(false);
-  const navigate = useNavigate();
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
 
     const handleScroll = () => {
-      if (window.scrollY > lastScrollY) {
-        setHidden(true); // Oculta la navbar si el usuario baja
-      } else {
-        setHidden(false); // Muestra la navbar si el usuario sube
-      }
+      setHidden(window.scrollY > lastScrollY && window.scrollY > 120);
       lastScrollY = window.scrollY;
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -31,62 +25,43 @@ function Navbar() {
       <motion.header
         className="navbar"
         initial={{ y: 0 }}
-        animate={{ y: hidden ? -100 : 0 }} // Se mueve hacia arriba para ocultarse
-        transition={{ duration: 0.3, ease: "easeInOut" }}
+        animate={{ y: hidden ? -120 : 0 }}
+        transition={{ duration: 0.25, ease: "easeInOut" }}
       >
         <div className="navbar-content">
-          <img
-            src="images/logos/BSitesLogo00.webp"
-            alt="Logo00"
-            draggable={false}
-          />
-          <nav className="nav-links">
-            <ul>
-              <li>
-                <a href="#hero" title="Ir a sección Inicio">
-                  Inicio
-                </a>
-              </li>
-              <li>
-                <a href="#about" title="Ir a sección Quiénes somos">
-                  Quiénes somos
-                </a>
-              </li>
-              <li>
-                <a href="#services" title="Ir a sección Servicios">
-                  Servicios
-                </a>
-              </li>
-              <li>
-                <a href="#pricing" title="Ir a sección Planes">
-                  Planes
-                </a>
-              </li>
-              <li>
-                <a href="#faq" title="Ir a sección Preguntas frecuentes">
-                  Ayuda
-                </a>
-              </li>
-              <li>
-                <button
-                  title="Sección para Clientes"
-                  onClick={() => navigate("/clientes")}
-                >
-                  Clientes
-                </button>
-              </li>
-              {/*<li><a href="Portafolio" title="Ver Portafolio">Portafolio</a></li>*/}
-            </ul>
+          <a className="navbar-brand" href="#hero" aria-label="Ir al inicio">
+            <img
+              src="/images/logos/bubolabs-logo-dark.webp"
+              alt="BuboLabs"
+              draggable="false"
+            />
+          </a>
+          <nav className="nav-links" aria-label="Navegación principal">
+            <a href="#services">Servicios</a>
+            <a href="#process">Proceso</a>
+            <a href="#testimonials">Testimonios</a>
+            <a href="#faq">FAQ</a>
           </nav>
+          <a
+            className="navbar-contact"
+            href={externalLinks.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaWhatsapp aria-hidden="true" />
+            WhatsApp
+          </a>
         </div>
       </motion.header>
-      <button
-        onClick={() => window.open(externalLinks.whatsapp)}
-        className="btn-contactanos"
-        title="Contáctanos por WhatsApp"
+      <a
+        className="mobile-whatsapp"
+        href={externalLinks.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
       >
-        <FaWhatsapp />
-      </button>
+        <FaWhatsapp aria-hidden="true" />
+      </a>
     </>
   );
 }

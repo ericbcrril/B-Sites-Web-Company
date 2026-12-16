@@ -1,669 +1,499 @@
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { Helmet } from "react-helmet"; // React Helmet import
-import { useState } from "react";
-//Icons
-import { FaCheck } from "react-icons/fa6";
-import { BsCurrencyDollar } from "react-icons/bs";
-import { TbArrowBearLeft2, TbWorldWww } from "react-icons/tb";
-import { MdOutlineSupportAgent, MdWeb } from "react-icons/md";
-import { GrHost } from "react-icons/gr";
-import { FaStar, FaFacebook } from "react-icons/fa";
-import { FcGoogle } from "react-icons/fc";
+import { Helmet } from "react-helmet";
+import {
+  FaArrowRotateLeft,
+  FaBolt,
+  FaCartShopping,
+  FaCheck,
+  FaDesktop,
+  FaFacebookF,
+  FaGlobe,
+  FaInstagram,
+  FaHandshake,
+  FaMobile,
+  FaMoneyBill,
+  FaStar,
+  FaTiktok,
+  FaWhatsapp,
+  FaWrench,
+  FaYoutube,
+} from "react-icons/fa6";
 
-//Styles
 import "../styles/views/home.css";
-
-//Components
 import Footer from "../components/misc/footer";
 import Navbar from "../components/misc/navbar";
 
 const externalLinks = require("../data/externalLinks.json");
 
-function Home({ isMexico }) {
-  const navigate = useNavigate();
-  const IFW = ["2807211", "7922055", "7913078"];
-  const img = IFW[Math.floor(Math.random() * IFW.length)] || "2807211";
-  const [cText, setCText] = useState(0);
+const services = [
+  {
+    title: "Landing / sitio básico",
+    price: "$99–199",
+    description: "Una presencia clara y rápida para presentar tu negocio.",
+    icon: FaGlobe,
+  },
+  {
+    title: "Sitio web de negocio",
+    price: "$249–449",
+    description: "Información, contacto y contenido para hacer crecer tu marca.",
+    icon: FaGlobe,
+  },
+  {
+    title: "Tienda en línea",
+    price: "$499–899",
+    description: "Catálogo, carrito y pedidos para vender por internet.",
+    icon: FaCartShopping,
+  },
+  {
+    title: "Sistema web a medida",
+    price: "$699–1,499",
+    description: "Herramientas internas para ordenar operaciones y datos.",
+    icon: FaBolt,
+  },
+  {
+    title: "App móvil MVP",
+    price: "$899–1,999",
+    description: "Una primera versión móvil enfocada en resolver una necesidad.",
+    icon: FaMobile,
+  },
+  {
+    title: "Automatización / escritorio",
+    price: "$399–899",
+    description: "Automatiza tareas repetidas o trabaja con una app de escritorio.",
+    icon: FaDesktop,
+  },
+  {
+    title: "Mantenimiento",
+    price: "$19–39",
+    description: "Actualizaciones, revisión y soporte continuo.",
+    suffix: "/mes",
+    icon: FaWrench,
+  },
+];
 
-  function handleSendWaM(e) {
-    const messages = [
-      "Hola me interesa desarrollar una Landing Page",
-      "Hola me interesa desarrollar un Sitio Web",
-      "Hola me interesa desarrollar una Tienda en Línea",
-    ];
-    let waLink = `${externalLinks.whatsapp}?text=${messages[e] || messages[0]}`;
-    window.open(waLink);
-  }
+const aboutCards = [
+  {
+    title: "¿Quiénes somos?",
+    lead: "Tu socio tecnológico para impulsar tu crecimiento digital",
+    text:
+      "Somos una empresa de software para pequeños negocios y emprendimientos de Latinoamérica. Creamos sitios web, aplicaciones móviles y software de escritorio a medida.",
+    icon: FaGlobe,
+  },
+  {
+    title: "Costos accesibles",
+    lead: "Inversión optimizada, resultados excepcionales",
+    text:
+      "En BuboLabs creemos que la innovación digital no debe ser un lujo. Diseñamos soluciones flexibles y escalables que se adaptan a tu presupuesto sin sacrificar robustez, seguridad ni soporte.",
+    icon: FaMoneyBill,
+  },
+  {
+    title: "Flexibilidad",
+    lead: "Tu proyecto, tus reglas",
+    text:
+      "Cada negocio es único. Ajustamos funcionalidades, plazos y alcances para que el software refleje tus necesidades actuales y pueda evolucionar contigo.",
+    icon: FaArrowRotateLeft,
+  },
+  {
+    title: "Orientación al cliente",
+    lead: "Comunicación clara y soporte personalizado",
+    text:
+      "Más que proveedores, somos tus socios tecnológicos. Te acompañamos desde el arranque hasta la entrega con atención directa, recomendaciones prácticas y seguimiento.",
+    icon: FaHandshake,
+  },
+];
 
-  // Definición de los planes con precio en MXN
-  const plans = [
-    {
-      title: "Landing Page",
-      priceMXN: 1499,
-      priceGlobal: 79,
-      time: 0.2,
-      features: [
-        "Diseño para Celular, Tablets y Escritorio",
-        "Hasta 3 secciones de navegación",
-        "Integración con redes sociales",
-        "Optimización básica para buscadores (SEO)",
-        "Tiempo de entrega rápido",
-      ],
-    },
-    {
-      title: "Sitio Web",
-      priceMXN: 2499,
-      priceGlobal: 129,
-      time: 0.6,
-      features: [
-        "Diseño para Celular, Tablets y Escritorio",
-        "Hasta 5 páginas de navegación",
-        "Integración con redes sociales",
-        "Formulario de contacto funcional",
-        "Hosting gratuito por 3 meses",
-      ],
-    },
-    {
-      title: "Tienda en Línea",
-      priceMXN: 4499,
-      priceGlobal: 249,
-      time: 1,
-      features: [
-        "Diseño para Celular, Tablets y Escritorio",
-        "Sistema de productos y carrito de compras",
-        "Integración con Google Analytics",
-        "Mensajería automática a WhatsApp para pedidos",
-        "Hosting gratuito por 3 meses",
-      ],
-    },
-  ];
+const processSteps = [
+  {
+    number: "01",
+    title: "Cuéntanos qué necesita tu negocio",
+    text: "Revisamos el proceso actual, tus objetivos y la prioridad del proyecto.",
+  },
+  {
+    number: "02",
+    title: "Definimos alcance y cotización",
+    text: "Acordamos funcionalidades, tiempos y el costo final antes de empezar.",
+  },
+  {
+    number: "03",
+    title: "Construimos y revisamos",
+    text: "Avanzamos por etapas con revisiones claras para evitar sorpresas.",
+  },
+  {
+    number: "04",
+    title: "Entregamos y acompañamos",
+    text: "Incluye 30 días de soporte gratis tras la entrega.",
+  },
+];
 
+const testimonials = [
+  {
+    name: "Turísticos Becerros",
+    text: "Excelente servicio, su equipo entiende perfectamente las necesidades del cliente.",
+    stars: 5,
+    icon: FaFacebookF,
+  },
+  {
+    name: "Arturo Mauricio",
+    text: "Buen emprendimiento y trabajo que están haciendo!",
+    stars: 4,
+    icon: null,
+  },
+  {
+    name: "Jose Rivas",
+    text: "Lo recomiendo sin ningún lugar a dudas. A ciegas se puede trabajar con ellos...",
+    stars: 5,
+    icon: null,
+  },
+];
+
+const contactLinks = [
+  {
+    label: "WhatsApp",
+    handle: "+52 33 3626 5402",
+    href: externalLinks.whatsapp,
+    icon: FaWhatsapp,
+    primary: true,
+  },
+  {
+    label: "TikTok",
+    handle: "@bubolabs",
+    href: externalLinks.tiktok,
+    icon: FaTiktok,
+  },
+  {
+    label: "Facebook",
+    handle: "BuboLabs",
+    href: externalLinks.facebook,
+    icon: FaFacebookF,
+  },
+  {
+    label: "Instagram",
+    handle: "@bubolabs.dev",
+    href: externalLinks.instagram,
+    icon: FaInstagram,
+  },
+  {
+    label: "YouTube",
+    handle: "@BuboLabs",
+    href: externalLinks.youtube,
+    icon: FaYoutube,
+  },
+];
+
+function Home() {
   return (
     <>
-      {/* Helmet for SEO tags */}
       <Helmet>
-        <title>
-          Desarrollo Web en Guadalajara | Diseño y Creación de Páginas Web |
-          B-Sites
-        </title>
-
+        <title>BuboLabs | Software web, móvil y de escritorio</title>
         <meta
           name="description"
-          content="Desarrollador web freelance en Guadalajara especializado en desarrollo web, diseño de páginas web, aplicaciones web y diseño UX UI. Cotiza tu página web hoy."
+          content="BuboLabs convierte procesos en Excel o papel en software simple de usar para pequeños negocios de Latinoamérica."
         />
-
         <meta
           name="keywords"
-          content="
-    desarrollo web,
-    desarrollador web,
-    diseño web,
-    diseño de paginas web,
-    diseño de páginas web,
-    disenos web,
-    diseños web,
-    web desarrollo,
-    desarrolla web,
-    aplicaciones web,
-    páginas web guadalajara,
-    desarrolladores web,
-    diseño ux ui,
-    creacion de paginas web,
-    empresas de desarrollo web,
-    hacer pagina web precio,
-    cotizar pagina web,
-    desarrollador web freelance
-    "
+          content="software web, aplicaciones móviles, software de escritorio, automatización, Latinoamérica"
         />
-
         <link rel="canonical" href={externalLinks.webPage} />
       </Helmet>
 
       <Navbar />
 
-      <section id="hero" className="hero">
-        <div className="hero-text">
-          <h1>
-            <strong>B-</strong>Sites
-          </h1>
-          <h1 className="hero-text-desk" style={{ fontSize: "1.2rem" }}>
-            Desarrollo Web y Diseño de Páginas Web en Guadalajara
-          </h1>
-          <p>
-            ¡Estamos listos para transformar tu idea en una solución web de
-            calidad!
-          </p>
-          <a href="#about">
-            <motion.button whileHover={{ scale: 1.1 }} className="btn-hero">
-              Conoce más
-            </motion.button>
-          </a>
-        </div>
-        <div className="hero-image">
-          <img
-            src={`/images/resource/${img}.webp`}
-            alt="Hero"
-            draggable={false}
-            fetchPriority="high"
-          />
-        </div>
-      </section>
-
-      <motion.section
-        id="about"
-        className="about container"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-      >
-        <div className="about-content">
-          <img
-            src="/images/resource/6463428.webp"
-            alt="Nuestro Equipo"
-            draggable={false}
-            loading="lazy"
-          />
-          <div className="about-text">
-            <motion.div
-              hidden={cText === 0 ? false : true}
-              className="text-container"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-            >
-              <h2 className="section-title">¿Quiénes somos?</h2>
-              <motion.h3>
-                Tu socio tecnológico para impulsar tu crecimiento digital
-              </motion.h3>
-              <p>
-                Somos una empresa de desarrollo web y diseño web en Guadalajara.
-                Creamos páginas web profesionales, aplicaciones web y soluciones
-                digitales a medida.
-              </p>
-
-              <p>
-                Nuestro equipo de desarrolladores web combina diseño UX UI,
-                estrategia digital y tecnología moderna para ayudarte a crecer
-                online.
-              </p>
-            </motion.div>
-
-            <motion.div
-              hidden={cText === 1 ? false : true}
-              className="text-container"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-            >
-              <h2 className="section-title">Costos accesibles</h2>
-              <motion.h3>
-                Inversión optimizada, resultados excepcionales
-              </motion.h3>
-              <p>
-                En B‑Sites creemos que la innovación digital no debe ser un
-                lujo, por eso diseñamos planes flexibles y escalables que se
-                adaptan a tu presupuesto.
-              </p>
-              <p>
-                Sin sacrificar la robustez, seguridad ni el soporte continuo.
-                Con nosotros, obtienes una solución a medida que maximiza tu
-                retorno de inversión desde el día uno.
-              </p>
-            </motion.div>
-
-            <motion.div
-              hidden={cText === 2 ? false : true}
-              className="text-container"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-            >
-              <h2 className="section-title">Flexibilidad</h2>
-              <motion.h3>
-                Tu proyecto, tus reglas un desarrollo que evoluciona contigo
-              </motion.h3>
-              <p>
-                Cada negocio es único: por eso mantenemos una estructura abierta
-                y colaborativa. Ajustamos funcionalidades, plazos y alcances en
-                tiempo real para que tu sitio o aplicación refleje siempre tus
-                necesidades actuales.
-              </p>
-              <p>
-                Nuestro enfoque ágil garantiza entregas continuas y la
-                posibilidad de pivotar cuando el mercado o tus objetivos
-                cambien.
-              </p>
-            </motion.div>
-
-            <motion.div
-              hidden={cText === 3 ? false : true}
-              className="text-container"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-            >
-              <h2 className="section-title">Orientación al cliente</h2>
-              <motion.h3>Comunicación clara y soporte personalizado</motion.h3>
-              <p>
-                Más que proveedores, somos tus socios tecnológicos. Desde el
-                arranque del proyecto hasta el final (y más allá), te
-                acompañamos con atención directa, recomendaciones proactivas y
-                formación práctica.
-              </p>
-              <p>
-                Nuestro equipo está siempre disponible para resolver dudas,
-                recibir tu feedback y asegurar que tu experiencia sea impecable.
-              </p>
-            </motion.div>
-
-            <div className="about-icons">
-              <motion.div
-                initial={{ y: -50, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                onClick={() => (cText === 1 ? setCText(0) : setCText(1))}
+      <main>
+        <section id="hero" className="home-hero">
+          <div className="hero-copy">
+            <span className="eyebrow">Software simple para negocios reales</span>
+            <h1>Convierte Excel o papel en un sistema que sí se usa.</h1>
+            <p>
+              Creamos software web, móvil y de escritorio para pequeños negocios
+              y emprendimientos de Latinoamérica hispanohablante.
+            </p>
+            <div className="hero-actions">
+              <a
+                className="button button-primary"
+                href={externalLinks.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <BsCurrencyDollar />
-                <p>Costos</p>
-                <p>Accesibles</p>
-              </motion.div>
-              <motion.div
-                initial={{ y: -50, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ delay: 1.5 }}
-                onClick={() => (cText === 2 ? setCText(0) : setCText(2))}
-              >
-                <TbArrowBearLeft2 />
-                <p>Flexibilidad</p>
-              </motion.div>
-              <motion.div
-                initial={{ y: -50, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ delay: 1 }}
-                onClick={() => (cText === 3 ? setCText(0) : setCText(3))}
-              >
-                <MdOutlineSupportAgent />
-                <p>Orientación</p>
-                <p>al Cliente</p>
-              </motion.div>
+                <FaWhatsapp aria-hidden="true" />
+                Cotizar por WhatsApp
+              </a>
+              <a className="text-link" href="#services">
+                Ver servicios
+              </a>
             </div>
-            <center>
-              <button
-                onClick={() => navigate("/portafolio")}
-                style={{ margin: 5 }}
-              >
-                Portafolio
-              </button>
-              <button
-                onClick={() => (window.location.href = "#reviews")}
-                style={{ margin: 5 }}
-              >
-                Testimonios
-              </button>
-            </center>
+            <small>Respuesta directa. Cotización sin compromiso.</small>
           </div>
-        </div>
-      </motion.section>
-
-      <motion.section
-        id="facebook-page"
-        className="facebook-page container"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      >
-        {/*
-        <iframe
-          src={`https://www.facebook.com/plugins/page.php?
-            href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61569565533751&
-            tabs=timeline&
-            width=500&
-            height=780&
-            small_header=false&
-            adapt_container_width=true&
-            hide_cover=false&
-            show_facepile=true&
-            appId=1355278275727229`}
-          width="500"
-          height="680"
-          style={{
-            border: "none",
-            overflow: "hidden",
-            borderRadius: 10,
-            scrollbarColor: "rgb(40, 121, 125) white",
-            scrollBehavior: "smooth",
-            scrollbarWidth: "thin",
-          }}
-          scrolling="no"
-          frameborder={0}
-          allowfullscreen={false}
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        ></iframe>*/}
-        <div className="reviews-container" id="reviews">
-          <h2 className="section-title">Testimonios</h2>
-
-          <div className="reviews-card-container">
-            <article
-              className="card-review"
-              title="Testimonio de cliente satisfecho Facebook"
-            >
-              <FaFacebook className="card-review-social-icon" />
-              <div>
-                <FaStar />
-                <FaStar />
-                <FaStar />
-                <FaStar />
-                <FaStar />
-              </div>
-              <div>
-                <p>
-                  Excelente servicio, su equipo entiende perfectamente las
-                  necesidades del cliente.
-                </p>
-                <strong>- Turísticos Becerros</strong>
-              </div>
-            </article>
-            <article
-              className="card-review"
-              title="Testimonio de cliente satisfecho Google"
-            >
-              <FcGoogle className="card-review-social-icon" />
-              <div>
-                <FaStar />
-                <FaStar />
-                <FaStar />
-                <FaStar />
-              </div>
-              <div>
-                <p>Buen emprendimiento y trabajo que están haciendo!</p>
-                <strong>- Arturo Mauricio</strong>
-              </div>
-            </article>
-            <article
-              className="card-review"
-              title="Testimonio de cliente satisfecho Google"
-            >
-              <FcGoogle className="card-review-social-icon" />
-              <div>
-                <FaStar />
-                <FaStar />
-                <FaStar />
-                <FaStar />
-                <FaStar />
-              </div>
-              <div>
-                <p>
-                  Lo recomiendo sin ningún lugar a dudas. A ciegas se puede
-                  trabajar con ellos...
-                </p>
-                <strong>- Jose Rivas</strong>
-              </div>
-            </article>
+<div className="hero-brand">            <img
+              src="/images/logos/bubolabs-logo-dark.webp"
+              alt="BuboLabs"
+              draggable="false"
+              fetchpriority="high"
+            />
+            <div className="hero-note">
+              <span>Web</span>
+              <span>Móvil</span>
+              <span>Escritorio</span>
+            </div>
           </div>
+        </section>
 
+        <section id="about" className="section section-arena">
+          <div className="section-heading">
+            <span className="eyebrow eyebrow-dark">Quiénes somos</span>
+            <h2>Software con una visión clara del negocio</h2>
+            <p>
+              Acompañamos cada proyecto con atención directa, claridad y una
+              solución diseñada para el trabajo real del negocio.
+            </p>
+          </div>
+          <div className="about-grid">
+            {aboutCards.map((about) => {
+              const Icon = about.icon;
+              return (
+                <article className="about-card" key={about.title}>
+                  <Icon aria-hidden="true" />
+                  <h3>{about.title}</h3>
+                  <strong>{about.lead}</strong>
+                  <p>{about.text}</p>
+                </article>
+              );
+            })}
+          </div>
+          <a className="text-link text-link-dark" href="#testimonials">
+            Conocer testimonios
+          </a>
+        </section>
+
+        <section id="services" className="section section-sand">
+          <div className="section-heading">
+            <span className="eyebrow eyebrow-dark">Servicios</span>
+            <h2>Una solución para cada etapa del negocio</h2>
+            <p>
+              Precios de entrada en USD. El costo final depende del alcance,
+              las funciones y el nivel de integración.
+            </p>
+          </div>
+          <div className="services-grid">
+            {services.map((service) => {
+              const Icon = service.icon;
+              return (
+                <article className="service-card" key={service.title}>
+                  <Icon aria-hidden="true" />
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <strong>
+                    Desde {service.price} USD
+                    {service.suffix || ""}
+                  </strong>
+                </article>
+              );
+            })}
+          </div>
+          <p className="price-note">
+            Todos los precios son rangos de entrada. Confirmamos el costo final
+            después de definir el alcance.
+          </p>
+        </section>
+
+        <section id="process" className="section section-petroleum">
+          <div className="section-heading section-heading-light">
+            <span className="eyebrow">Proceso de trabajo</span>
+            <h2>Claro desde la primera conversación</h2>
+            <p>
+              Definimos qué se necesita, cuánto cuesta y cuándo estará listo.
+            </p>
+          </div>
+          <div className="process-grid">
+            {processSteps.map((step) => (
+              <article className="process-card" key={step.number}>
+                <span>{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="conditions">
+            <div>
+              <FaCheck aria-hidden="true" />
+              <p><strong>30% de anticipo</strong> y resto a la entrega.</p>
+            </div>
+            <div>
+              <FaCheck aria-hidden="true" />
+              <p>PayPal, Binance y transferencia bancaria.</p>
+            </div>
+            <div>
+              <FaCheck aria-hidden="true" />
+              <p>30 días de soporte gratis post-proyecto.</p>
+            </div>
+            <div>
+              <FaCheck aria-hidden="true" />
+              <p>Sitio estándar 1–2 semanas; avanzado 4–6.</p>
+            </div>
+          </div>
+          <div className="offer-strip">
+            <p>
+              También ofrecemos hosting desde <strong>$2 USD/mes</strong> y
+              gestión de dominios.
+            </p>
+          </div>
+        </section>
+
+        <section id="testimonials" className="section section-sand">
+          <div className="section-heading">
+            <span className="eyebrow eyebrow-dark">Testimonios</span>
+            <h2>Clientes que ya trabajaron con nosotros</h2>
+          </div>
+          <div className="testimonials-grid">
+            {testimonials.map((testimonial) => {
+              const SocialIcon = testimonial.icon;
+              return (
+                <article className="testimonial-card" key={testimonial.name}>
+                  {SocialIcon && (
+                    <SocialIcon className="testimonial-social" aria-hidden="true" />
+                  )}
+                  <div className="stars" aria-label={`${testimonial.stars} estrellas`}>
+                    {Array.from({ length: testimonial.stars }).map((_, index) => (
+                      <FaStar key={index} aria-hidden="true" />
+                    ))}
+                  </div>
+                  <p>“{testimonial.text}”</p>
+                  <strong>— {testimonial.name}</strong>
+                </article>
+              );
+            })}
+          </div>
           <a
-            className="link-to-reviews"
+            className="text-link text-link-dark"
             href={externalLinks.googleBusiness}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
-            Ver mas...
+            Ver reseñas en Google
           </a>
-        </div>
-      </motion.section>
+        </section>
 
-      <motion.section
-        id="services"
-        className="services container"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-      >
-        <h2 className="section-title">Nuestros Servicios</h2>
-        <motion.h3>
-          Todo lo que necesita tu presencia web, en un solo lugar.
-        </motion.h3>
-        <motion.div
-          className="services-cards"
-          initial={{ opacity: 0, x: "100%" }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 2 }}
-        >
-          <motion.div className="service-card" whileHover={{ scale: 1.05 }}>
-            <MdWeb />
-            <h3>Desarrollo Web y Diseño Web</h3>
-            <p>
-              Desarrollo web y diseño de páginas web a medida. Creamos sitios y
-              aplicaciones web profesionales a precio accesible.
-            </p>
-          </motion.div>
-          <motion.div className="service-card" whileHover={{ scale: 1.05 }}>
-            <GrHost />
-            <h3>Hosting</h3>
-            <p>
-              Ofrecemos alojamiento web seguro y confiable con tiempos de carga
-              optimizados y soporte técnico para garantizar la estabilidad de tu
-              página.
-            </p>
-          </motion.div>
-          <motion.div className="service-card" whileHover={{ scale: 1.05 }}>
-            <TbWorldWww />
-            <h3>Registro de dominios</h3>
-            <p>
-              Te ayudamos a obtener el nombre de dominio ideal para tu marca,
-              asegurando una identidad digital profesional y fácil de recordar.
-            </p>
-          </motion.div>
-        </motion.div>
-        <button type="button" onClick={() => window.open(externalLinks.policy)}>
-          Políticas
-        </button>
-      </motion.section>
+        <section id="faq" className="section section-arena">
+          <div className="section-heading">
+            <span className="eyebrow eyebrow-dark">FAQ</span>
+            <h2>Preguntas frecuentes</h2>
+          </div>
+          <div className="faq-list">
+            <details>
+              <summary>¿Cuánto cuesta un proyecto?</summary>
+              <p>
+                Los precios mostrados son rangos de entrada en USD. Confirmamos
+                el costo final después de definir funciones, alcance e
+                integraciones.
+              </p>
+            </details>
+            <details>
+              <summary>¿Cuánto tardan en entregar?</summary>
+              <p>
+                Un sitio estándar suele tardar 1–2 semanas. Un proyecto avanzado
+                puede tardar 4–6 semanas.
+              </p>
+            </details>
+            <details>
+              <summary>¿Qué incluye el soporte?</summary>
+              <p>
+                Incluimos 30 días de soporte gratuito después de la entrega para
+                ajustes menores y resolución de errores.
+              </p>
+            </details>
+            <details>
+              <summary>¿Puedo solicitar modificaciones al diseño?</summary>
+              <p>
+                Sí. Trabajamos en ciclos iterativos: tras cada entrega parcial,
+                podrás revisar y solicitar cambios sin costo adicional para
+                asegurar que el resultado refleje exactamente tus necesidades.
+              </p>
+            </details>
+            <details>
+              <summary>
+                ¿Qué información debo proporcionar para iniciar el proyecto?
+              </summary>
+              <p>
+                Para arrancar necesitamos una descripción de tus objetivos,
+                contenido como textos e imágenes, tu logotipo y paleta de colores
+                (opcional), y referencias de soluciones que te gusten. Con estos
+                datos definimos el alcance y una ruta de trabajo clara.
+              </p>
+            </details>
+            <details>
+              <summary>¿Cómo se paga?</summary>
+              <p>
+                Se paga 30% al inicio y el resto a la entrega. Aceptamos PayPal,
+                Binance y transferencia bancaria.
+              </p>
+            </details>
+            <details>
+              <summary>¿Cuáles son los costos de hosting?</summary>
+              <p>
+                Ofrecemos hosting desde $2 USD al mes. También puedes contratar
+                una opción anual desde $20 USD. El servicio incluye monitoreo,
+                soporte técnico, certificado SSL, backups diarios y subdominio
+                gratis.
+              </p>
+            </details>
+            <details>
+              <summary>¿Cuánto cuesta registrar un dominio?</summary>
+              <p>
+                Los precios aproximados por año son .com $10–15 USD, .net
+                $12–18 USD, .org $10–15 USD y .io $30–50 USD. El costo final
+                depende de la extensión y el registrador. Te ayudamos con la
+                compra y renovación.
+              </p>
+            </details>
+          </div>
+          <a
+            className="text-link text-link-dark faq-contact"
+            href={externalLinks.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ¿Tienes otra duda? Escríbenos por WhatsApp
+          </a>
+        </section>
 
-      <motion.section
-        id="pricing"
-        className="pricing container"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      >
-        <h2 className="section-title">Planes</h2>
-        <motion.h3>
-          Paquetes claros y accesibles, pensados para adaptarse a tu proyecto y
-          presupuesto
-        </motion.h3>
-        <div className="paquetes-container">
-          {plans.map((plan, index) => (
-            <motion.div
-              className="paquete"
-              key={index}
-              initial={{ scale: 0.1 }}
-              whileInView={{ scale: 1 }}
-              transition={{ duration: plan.time }}
+        <section id="contact" className="contact-section">
+          <div className="contact-copy">
+            <span className="eyebrow">Hablemos de tu proyecto</span>
+            <h2>Cuéntanos qué proceso quieres convertir en sistema.</h2>
+            <p>
+              Escríbenos por WhatsApp para revisar tu idea y recibir una
+              cotización sin compromiso.
+            </p>
+            <a
+              className="button button-primary"
+              href={externalLinks.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <div className="paquete-header">
-                <h3>{plan.title}</h3>
-                <h4>
-                  {isMexico
-                    ? `$${plan.priceMXN} MXN`
-                    : `$${plan.priceGlobal} USD`}
-                </h4>
-              </div>
-              <hr />
-              <div className="paquete-features">
-                {plan.features.map((feature, i) => (
-                  <p key={i}>
-                    <FaCheck className="check-icon" /> {feature}
-                  </p>
-                ))}
-              </div>
-              <button onClick={() => handleSendWaM(index)}>Elegir Plan</button>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-
-      <motion.section
-        id="faq"
-        className="faq container"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-      >
-        <h2 className="section-title">Preguntas Frecuentes</h2>
-        <motion.h3>
-          Resuelve tus dudas sobre tiempos, pagos, soporte y más antes de
-          comenzar tu proyecto.
-        </motion.h3>
-        <p style={{ textAlign: "center" }}>
-          🔍 Haz clic en cada pregunta para ver la respuesta 🔎
-        </p>
-        <div className="faq-items">
-          <motion.details
-            className="faq-item"
-            initial={{ x: "-50%" }}
-            whileInView={{ x: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <summary>¿Cuánto tiempo tardan en entregar un proyecto?</summary>
-            <p>
-              Dependiendo de la complejidad y alcance, un sitio web estándar
-              suele estar listo en 1–2 semanas. Si incluye funcionalidades
-              avanzadas (tienda en línea, integraciones externas), el plazo
-              puede extenderse hasta 4–6 semanas. Definimos una ruta de
-              desarrollo detallada antes de comenzar para garantizar entregas
-              puntuales.
-            </p>
-          </motion.details>
-
-          <motion.details
-            className="faq-item"
-            initial={{ x: "50%" }}
-            whileInView={{ x: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <summary>¿Ofrecen soporte post-proyecto?</summary>
-            <p>
-              Sí. Incluimos 30 días de soporte técnico gratuito tras la entrega
-              (ajustes menores, resolución de errores). Tras ese periodo,
-              cualquier actualización o adición tendrá un costo adicional.
-            </p>
-          </motion.details>
-
-          <motion.details
-            className="faq-item"
-            initial={{ x: "-50%" }}
-            whileInView={{ x: 0 }}
-            transition={{ duration: 1.2 }}
-          >
-            <summary>¿Qué métodos de pago aceptan?</summary>
-            <p>
-              Aceptamos:
-              <ul style={{ marginLeft: 15 }}>
-                <li>Transferencia bancaria</li>
-                <li>Depósito en cuenta</li>
-                <li>PayPal</li>
-                <li>Binance</li>
-                <li>Entre otros</li>
-              </ul>
-              El 30 % se abona al inicio y el resto al finalizar el proyecto.
-            </p>
-          </motion.details>
-
-          <motion.details
-            className="faq-item"
-            initial={{ x: "50%" }}
-            whileInView={{ x: 0 }}
-            transition={{ duration: 1.6 }}
-          >
-            <summary>¿Puedo solicitar modificaciones al diseño?</summary>
-            <p>
-              Claro. Trabajamos en ciclos iterativos: tras cada entrega parcial
-              podrás revisar y solicitar cambios sin costo adicional para
-              asegurar que el diseño refleje exactamente tu visión.
-            </p>
-          </motion.details>
-
-          <motion.details
-            className="faq-item"
-            initial={{ x: "-50%" }}
-            whileInView={{ x: 0 }}
-            transition={{ duration: 1.8 }}
-          >
-            <summary>
-              ¿Qué información o materiales debo proporcionar para iniciar el
-              proyecto?
-            </summary>
-            <p>
-              Para arrancar, necesitamos:
-              <ul style={{ marginLeft: 15 }}>
-                <li>Descripción de objetivos</li>
-                <li>Contenido: textos, imágenes y vídeos</li>
-                <li>Logotipo y paleta de colores (Opcional)</li>
-                <li>Referencias de sitios que te gusten</li>
-              </ul>
-              Con esto definimos el alcance y creamos un plan de trabajo claro.
-            </p>
-          </motion.details>
-
-          {/* Nueva pregunta: costos de hosting */}
-          <motion.details
-            className="faq-item"
-            initial={{ x: "50%" }}
-            whileInView={{ x: 0 }}
-            transition={{ duration: 2 }}
-          >
-            <summary>¿Cuales son los costos de hosting?</summary>
-            <p>
-              Ofrecemos dos planes de hosting:
-              <ul style={{ marginLeft: 15 }}>
-                <li>Mensual: desde {isMexico ? "$20 MXN" : "$2 USD"}/mes</li>
-                <li>Anual: desde {isMexico ? "$400 MXN" : "$20 USD"}/año</li>
-              </ul>
-              Ambos incluyen - monitoreo 24/7, soporte técnico, certificado SSL,
-              backups diarios y subdominio gratis.
-            </p>
-          </motion.details>
-
-          {/* Nueva pregunta: cotización de dominios */}
-          <motion.details
-            className="faq-item"
-            initial={{ x: "-50%" }}
-            whileInView={{ x: 0 }}
-            transition={{ duration: 2.4 }}
-          >
-            <summary>¿Cuánto me cuesta registrar un dominio?</summary>
-            <p>
-              Los precios aproximados de registro (por año) son:
-              <ul style={{ marginLeft: 15 }}>
-                <li>.com: $10–15 USD</li>
-                <li>.net: $12–18 USD</li>
-                <li>.org: $10–15 USD</li>
-                <li>.io: $30–50 USD</li>
-              </ul>
-              El costo varía según la extensión y el registrador. Te ayudamos a
-              gestionar la compra y renovación.
-            </p>
-          </motion.details>
-        </div>
-        <br />
-        <center>
-          <button onClick={() => window.open(externalLinks.whatsapp)}>
-            ¿Tienes otra duda?
-          </button>
-        </center>
-      </motion.section>
-
-      <section style={{ display: "none" }}>
-        <h2>Empresa de Desarrollo Web en Guadalajara</h2>
-        <p>
-          Somos una de las empresas de desarrollo web en Guadalajara
-          especializada en diseño de páginas web, aplicaciones web y diseño UX
-          UI. Si necesitas cotizar página web o conocer el precio para hacer
-          página web, contáctanos hoy.
-        </p>
-      </section>
+              <FaWhatsapp aria-hidden="true" />
+              Abrir WhatsApp
+            </a>
+          </div>
+          <div className="contact-links">
+            {contactLinks.map((contact) => {
+              const Icon = contact.icon;
+              return (
+                <a
+                  className={contact.primary ? "contact-link contact-primary" : "contact-link"}
+                  href={contact.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={contact.label}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>
+                    <strong>{contact.label}</strong>
+                    <small>{contact.handle}</small>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </>

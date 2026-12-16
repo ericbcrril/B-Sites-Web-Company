@@ -6,7 +6,7 @@
   input {
     margin-top: 10px;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #EADBC7;
     border-radius: 4px;
     width: 100%;
     max-width: 250px; /* Hace que el input sea fluido en pantallas muy chicas */
@@ -19,6 +19,7 @@
   min-height: 100vh; /* Mejor que height fijo, permite crecer si hay contenido */
   width: 100%;
   overflow-x: hidden;
+  background: #F5F0E6;
 
   /* Aislamiento de tooltips */
   [data-tooltip] {
@@ -34,7 +35,7 @@
     bottom: 120%; 
     left: 50%;
     transform: translateX(-50%);
-    background-color: #333;
+    background-color: #041A1D;
     color: #fff;
     padding: 4px 8px;
     border-radius: 4px;
@@ -54,24 +55,24 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: rgb(40, 121, 125);
+    color: #0F766E;
     background-color: transparent;
-    border: 1px solid rgb(40, 121, 125);
+    border: 1px solid #0F766E;
     padding: 0.5em 1em;
     border-radius: 4px; /* Un pequeño toque de diseño */
     transition: all 0.3s ease;
     box-sizing: border-box;
 
     &:hover {
-      background-color: rgb(40, 121, 125);
+      background-color: #0F766E;
       color: white;
       cursor: pointer;
     }
 
     &:disabled {
-      background-color: #ccc;
-      color: #666;
-      border-color: #ccc;
+      background-color: #EADBC7;
+      color: #526A6D;
+      border-color: #EADBC7;
       cursor: not-allowed;
     }
   }
@@ -105,7 +106,7 @@
     flex-direction: column;
     gap: 20px;
     padding: 50px 20px 20px 20px;
-    background-color: rgb(40, 121, 125);
+    background-color: #0B3B3E;
     color: white;
     width: 250px; /* Ancho fijo para el menú en desktop */
     flex-shrink: 0; /* Evita que el menú se aplaste */
@@ -147,8 +148,8 @@
       transition: all 0.3s ease;
 
       &:hover {
-        color: #ddd;
-        background-color: rgb(49, 147, 152);
+        color: #EADBC7;
+        background-color: #159185;
       }
     }
   }
@@ -168,17 +169,17 @@
       font-weight: bold;
       margin: 20px;
       margin-top: 4rem; /* Reducido para mejor uso del espacio */
-      color: rgb(40, 121, 125);
+      color: #0F766E;
       gap: 0.5em;
     }
 
     .section-gs {
       margin: 1em;
-      background-color: #fff;
+      background-color: #FFFDF8;
       border-radius: 8px;
       padding: 1em 1em 3em 1em;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      border: 1px solid #ddd;
+      border: 1px solid #EADBC7;
     }
 
     .section-header {
@@ -188,8 +189,8 @@
       justify-content: space-between;
       margin-bottom: 30px;
       width: 100%;
-      background-color: rgba(255, 255, 255, 0.8);
-      border-bottom: 1px solid #ddd;
+      background-color: rgba(255, 253, 248, 0.88);
+      border-bottom: 1px solid #EADBC7;
       flex-wrap: wrap; /* Permite que colapse en pantallas pequeñas */
 
       div {
@@ -219,15 +220,15 @@
       gap: 2em;
       padding: 1em;
       margin: 1em;
-      background-color: #fff;
+      background-color: #FFFDF8;
       border-radius: 8px;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      border: 1px solid #ddd;
+      border: 1px solid #EADBC7;
       transition: all 0.3s ease;
 
       &:hover {
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        border: 1px solid rgb(40, 121, 125);
+        border: 1px solid #0F766E;
         cursor: pointer;
       }
 
@@ -247,11 +248,11 @@
         flex: 1; /* Ocupa el espacio restante */
 
         h3 { margin: 0; font-size: 24px; }
-        p { margin: 0; color: #555; }
+        p { margin: 0; color: #526A6D; }
 
         div:nth-child(3) {
           font-size: 14px;
-          span { font-weight: bold; color: rgb(40, 121, 125); }
+          span { font-weight: bold; color: #0F766E; }
         }
 
         div:nth-child(4) {
@@ -269,11 +270,11 @@
       padding: 1em;
 
       article {
-        background-color: #fff;
+        background-color: #FFFDF8;
         border-radius: 8px;
         padding: 1em;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        border: 1px solid #ddd;
+        border: 1px solid #EADBC7;
         display: flex;
         flex-direction: column; /* Estructura interna sólida */
         transition: all 0.3s ease;
@@ -281,7 +282,7 @@
 
         &:hover {
           box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-          border: 1px solid rgb(40, 121, 125);
+          border: 1px solid #0F766E;
         }
 
         img {
@@ -302,7 +303,7 @@
         }
 
         p {
-          color: #555;
+          color: #526A6D;
           font-size: 14px;
           margin: 0 0 10px 0;
           flex: 1; /* Empuja los elementos inferiores hacia abajo */
@@ -320,7 +321,7 @@
         div:nth-last-child(2) {
           font-size: 12px;
           margin-bottom: 10px;
-          span { font-weight: bold; color: rgb(40, 121, 125); }
+          span { font-weight: bold; color: #0F766E; }
         }
 
         div:last-child {
@@ -334,42 +335,42 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background-color: #f9f9f9;
+        background-color: #F5F0E6;
         border-radius: 8px;
-        border: 2px dashed #ccc; /* 2px para que se note mejor */
+        border: 2px dashed #EADBC7;
         cursor: pointer;
         min-height: 250px;
 
         &:hover {
-          background-color: #f0f0f0;
-          border-color: rgb(40, 121, 125);
+          background-color: #EADBC7;
+          border-color: #0F766E;
         }
 
         svg {
           font-size: 3em; /* Un poco más grande para el área */
-          color: rgb(40, 121, 125);
+          color: #0F766E;
         }
       }
     }
 
     .account-info, .support-info {
-      background-color: #fff;
+      background-color: #FFFDF8;
       border-radius: 8px;
       padding: 1.5em;
       margin: 1em;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      border: 1px solid #ddd;
+      border: 1px solid #EADBC7;
 
       p {
         margin: 0.5em 0;
         font-size: 16px;
         word-break: break-word; /* Evita que correos largos rompan la caja */
-        strong { color: rgb(40, 121, 125); }
+        strong { color: #0F766E; }
       }
 
       button { margin-top: 15px; }
       a {
-        color: rgb(40, 121, 125);
+        color: #0F766E;
         text-decoration: none;
         &:hover { text-decoration: underline; }
       }
@@ -385,20 +386,20 @@
     width: 90%;
     max-width: 1200px; /* Límite para pantallas ultra grandes */
     height: 90vh;
-    background-color: #fff;
+    background-color: #FFFDF8;
     border-radius: 8px;
     padding: 2em;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Sombra más fuerte para modal */
-    border: 1px solid #ddd;
+    border: 1px solid #EADBC7;
     z-index: 1050;
     overflow-y: auto;
 
     h2 {
       margin-top: 0;
-      color: rgb(40, 121, 125);
+      color: #0F766E;
     }
 
-    p { font-size: 16px; color: #555; }
+    p { font-size: 16px; color: #526A6D; }
 
     .analytics-header {
       display: flex;
@@ -427,17 +428,18 @@
   justify-content: center;
   min-height: 100vh;
   padding: 1em; /* Evita que pegue a los bordes en móviles */
+  background: #F5F0E6;
 
   img {
     width: 120px;
     height: 120px;
-    border-radius: 50%;
+    border-radius: 0;
     margin-bottom: 1.5em;
     pointer-events: none;
   }
 
   h2 {
-    color: rgb(40, 121, 125);
+    color: #0F766E;
     margin-bottom: 1em;
     text-align: center;
   }
@@ -446,17 +448,17 @@
     display: flex;
     flex-direction: column;
     gap: 1.2em;
-    background-color: #fff;
+    background-color: #FFFDF8;
     padding: 2.5em;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    border: 1px solid #ddd;
+    border: 1px solid #EADBC7;
     width: 100%;
     max-width: 400px; /* Contenedor de form controlado */
 
     input {
       padding: 12px;
-      border: 1px solid #ccc;
+      border: 1px solid #EADBC7;
       border-radius: 4px;
       width: 100%;
       max-width: 100%; /* Resetea el max-width de arriba para este contexto */
@@ -482,7 +484,7 @@
       top: 15px;
       left: 15px;
       z-index: 1001; /* Sobre el nav */
-      background-color: rgb(40, 121, 125);
+      background-color: #0B3B3E;
       color: white;
       border: none;
       border-radius: 50%;

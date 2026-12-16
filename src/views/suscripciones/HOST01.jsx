@@ -1,5 +1,5 @@
-import { FaFacebookSquare, FaInstagram, FaYoutube, FaPaypal  } from "react-icons/fa";
-import { FaShop } from "react-icons/fa6";
+import { FaFacebookSquare, FaInstagram, FaYoutube, FaPaypal } from "react-icons/fa";
+import { FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import "../../styles/views/quickView.css";
 
 
@@ -12,7 +12,7 @@ function HOST01() {
       <main className="main-quickView">
         <section className="menu-container-quickView">
           <div className="menu-header-quickView">
-            <img src="images/logos/BSitesLogo00.webp" alt="Logo" />
+            <img src="/images/logos/bubolabs-logo-light.webp" alt="BuboLabs" />
             <h1>Hosting Web Básico</h1>
           </div>
 
@@ -25,17 +25,20 @@ function HOST01() {
           </div>
 
           <div className="menu-footer-quickView">
-            <a href="#facebook" onClick={() => window.open(externalLinks.facebbook)}>
+            <a href={externalLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <FaWhatsapp size={28} className="whatsapp-icon" />
+            </a>
+            <a href={externalLinks.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <FaTiktok size={28} className="tiktok-icon" />
+            </a>
+            <a href={externalLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <FaFacebookSquare size={28} className="facebook-icon" />
             </a>
-            <a href="#GoogleBusiness" onClick={() => window.open(externalLinks.googleBusiness)}>
-              <FaShop size={28} className="google-icon" />
-            </a>
-            <a href="#Youtube" onClick={() => window.open(externalLinks.youtube)}>
-              <FaYoutube size={30} className="youtube-icon" />
-            </a>
-            <a href="#instagram" onClick={() => window.open(externalLinks.instagram)}>
+            <a href={externalLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <FaInstagram size={28} className="instagram-icon" />
+            </a>
+            <a href={externalLinks.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <FaYoutube size={30} className="youtube-icon" />
             </a>
             <p>Visítenos</p>
           </div>

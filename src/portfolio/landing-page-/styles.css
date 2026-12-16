@@ -1,8 +1,8 @@
 :root {
-  --primary-color: #2B6777;     /* Color principal */
-  --secondary-color: #0056b3;   /* Color de acento o hover */
-  --light-color: #f8f9fa;       /* Fondo claro */
-  --dark-color: #333;           /* Texto principal */
+  --primary-color: #0F766E;
+  --secondary-color: #F59E0B;
+  --light-color: #F5F0E6;
+  --dark-color: #122629;
   --transition-speed: 0.3s;     /* Velocidad de transiciones */
 }
 
@@ -14,7 +14,7 @@
 }
 
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Inter', sans-serif;
   background-image: none;
   background-color: var(--light-color);
   color: var(--dark-color);
@@ -26,7 +26,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--primary-color);
+  background: #041A1D;
   padding: 15px 30px ;
   position: fixed;
   width: 100%;
@@ -187,7 +187,7 @@ nav a:hover {
   width: 100%;
   margin: 10px 0;
   padding: 15px;
-  border: 1px solid #ccc;
+  border: 1px solid #EADBC7;
   border-radius: 5px;
   font-size: 1em;
 }
@@ -210,7 +210,7 @@ nav a:hover {
 .horarios th, .horarios td {
   padding: 15px;
   text-align: center;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #EADBC7;
 }
 
 .horarios th {
