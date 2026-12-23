@@ -236,13 +236,6 @@ function Portfolio() {
                       </div>
                       <h3>{project.name}</h3>
                       <p>{project.description}</p>
-                      {project.images && (
-                        <div className="portfolio-card-thumbs" aria-label={`Capturas de ${project.name}`}>
-                          {project.images.slice(1).map((image) => (
-                            <img key={image} src={`/images/proyects-previews/${image}`} alt="" loading="lazy" decoding="async" />
-                          ))}
-                        </div>
-                      )}
                       <a
                         className="portfolio-card-link"
                         href={project.url}

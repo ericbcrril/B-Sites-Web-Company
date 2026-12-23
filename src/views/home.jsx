@@ -372,13 +372,6 @@ function Home() {
                   <span className="project-type">Sitio web</span>
                   <h3>{project.name}</h3>
                   <p>{project.description}</p>
-                  {project.images && (
-                    <div className="project-thumbs" aria-label={`Capturas de ${project.name}`}>
-                      {project.images.slice(1).map((image) => (
-                        <img key={image} src={`/images/proyects-previews/${image}`} alt="" loading="lazy" />
-                      ))}
-                    </div>
-                  )}
                   <a
                     href={project.url}
                     target="_blank"
