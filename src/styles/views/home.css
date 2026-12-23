@@ -1205,3 +1205,4 @@ section[id] {
     transform: none;
   }
 }
+.project-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.9rem}.project-thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:.65rem;display:block}
