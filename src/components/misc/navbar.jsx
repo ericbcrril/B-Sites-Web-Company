@@ -37,9 +37,9 @@ function Navbar() {
             />
           </a>
           <nav className="nav-links" aria-label="Navegación principal">
+            <a href="#projects">Proyectos</a>
             <a href="#services">Servicios</a>
             <a href="#process">Proceso</a>
-            <a href="#testimonials">Testimonios</a>
             <a href="#faq">FAQ</a>
           </nav>
           <a

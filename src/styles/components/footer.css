@@ -31,11 +31,21 @@
   gap: .85rem;
 }
 
+.footer-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
 .footer-nav > strong,
 .footer-contact > strong {
   margin-bottom: .35rem;
   color: #f59e0b;
   font-family: "Sora", sans-serif;
+}
+
+.footer-contact > strong {
+  grid-column: 1 / -1;
 }
 
 .footer-nav a {

@@ -6,11 +6,10 @@ import {
   FaCheck,
   FaDesktop,
   FaFacebookF,
+  FaGoogle,
   FaGlobe,
   FaInstagram,
-  FaHandshake,
   FaMobile,
-  FaMoneyBill,
   FaStar,
   FaTiktok,
   FaWhatsapp,
@@ -23,6 +22,13 @@ import Footer from "../components/misc/footer";
 import Navbar from "../components/misc/navbar";
 
 const externalLinks = require("../data/externalLinks.json");
+const portfolio = require("../data/portfolio.json");
+
+const featuredProjects = [
+  portfolio["elite-special-solutions"],
+  portfolio["mda-desarrollos"],
+  portfolio["ougan-brujo-leo"],
+];
 
 const services = [
   {
@@ -70,34 +76,49 @@ const services = [
   },
 ];
 
-const aboutCards = [
+const painPoints = [
   {
-    title: "¿Quiénes somos?",
-    lead: "Tu socio tecnológico para impulsar tu crecimiento digital",
-    text:
-      "Somos una empresa de software para pequeños negocios y emprendimientos de Latinoamérica. Creamos sitios web, aplicaciones móviles y software de escritorio a medida.",
+    title: "La información está dispersa",
+    text: "Datos repartidos entre hojas de cálculo, mensajes y herramientas que no comparten información.",
     icon: FaGlobe,
   },
   {
-    title: "Costos accesibles",
-    lead: "Inversión optimizada, resultados excepcionales",
-    text:
-      "En BuboLabs creemos que la innovación digital no debe ser un lujo. Diseñamos soluciones flexibles y escalables que se adaptan a tu presupuesto sin sacrificar robustez, seguridad ni soporte.",
-    icon: FaMoneyBill,
-  },
-  {
-    title: "Flexibilidad",
-    lead: "Tu proyecto, tus reglas",
-    text:
-      "Cada negocio es único. Ajustamos funcionalidades, plazos y alcances para que el software refleje tus necesidades actuales y pueda evolucionar contigo.",
+    title: "El trabajo manual se acumula",
+    text: "Capturas repetidas y tareas rutinarias quitan tiempo que podrías dedicar a atender y hacer crecer tu negocio.",
     icon: FaArrowRotateLeft,
   },
   {
-    title: "Orientación al cliente",
-    lead: "Comunicación clara y soporte personalizado",
-    text:
-      "Más que proveedores, somos tus socios tecnológicos. Te acompañamos desde el arranque hasta la entrega con atención directa, recomendaciones prácticas y seguimiento.",
-    icon: FaHandshake,
+    title: "Tus herramientas no encajan",
+    text: "Un sistema hecho para todos no siempre se adapta a tus procesos, tus clientes o la forma de trabajar de tu equipo.",
+    icon: FaDesktop,
+  },
+  {
+    title: "Tu negocio necesita avanzar",
+    text: "Diseñamos la solución contigo, priorizando lo que hace falta hoy y dejando espacio para crecer después.",
+    icon: FaBolt,
+  },
+];
+
+const solutions = [
+  {
+    title: "Sistemas internos",
+    text: "Organiza procesos, tareas, órdenes y reportes en una herramienta pensada para tu equipo.",
+    icon: FaDesktop,
+  },
+  {
+    title: "Portales para clientes",
+    text: "Ofrece un espacio para consultar información, enviar solicitudes y dar seguimiento.",
+    icon: FaGlobe,
+  },
+  {
+    title: "Tiendas y plataformas web",
+    text: "Presenta tus servicios o productos y facilita que tus clientes interactúen contigo.",
+    icon: FaCartShopping,
+  },
+  {
+    title: "Automatizaciones e integraciones",
+    text: "Reduce pasos repetitivos y conecta herramientas cuando el proceso lo permita.",
+    icon: FaBolt,
   },
 ];
 
@@ -135,13 +156,13 @@ const testimonials = [
     name: "Arturo Mauricio",
     text: "Buen emprendimiento y trabajo que están haciendo!",
     stars: 4,
-    icon: null,
+    icon: FaGoogle,
   },
   {
     name: "Jose Rivas",
     text: "Lo recomiendo sin ningún lugar a dudas. A ciegas se puede trabajar con ellos...",
     stars: 5,
-    icon: null,
+    icon: FaGoogle,
   },
 ];
 
@@ -186,7 +207,7 @@ function Home() {
         <title>BuboLabs | Software web, móvil y de escritorio</title>
         <meta
           name="description"
-          content="BuboLabs convierte procesos en Excel o papel en software simple de usar para pequeños negocios de Latinoamérica."
+          content="Creamos sitios web, sistemas y aplicaciones a la medida para ordenar procesos, conectar equipos y hacer crecer tu negocio."
         />
         <meta
           name="keywords"
@@ -199,12 +220,19 @@ function Home() {
 
       <main>
         <section id="hero" className="home-hero">
+          <img
+            className="hero-background"
+            src="/images/background/programming-background-with-html.webp"
+            alt=""
+            fetchpriority="high"
+          />
           <div className="hero-copy">
-            <span className="eyebrow">Software simple para negocios reales</span>
-            <h1>Convierte Excel o papel en un sistema que sí se usa.</h1>
+            <span className="eyebrow">Software a la medida para tu negocio</span>
+            <h1>Software a la medida para tu negocio.</h1>
             <p>
-              Creamos software web, móvil y de escritorio para pequeños negocios
-              y emprendimientos de Latinoamérica hispanohablante.
+              Creamos sitios web, sistemas y aplicaciones que se adaptan a tus
+              procesos. Ordena la información, conecta a tu equipo y dedica
+              menos tiempo al trabajo manual.
             </p>
             <div className="hero-actions">
               <a
@@ -214,62 +242,185 @@ function Home() {
                 rel="noopener noreferrer"
               >
                 <FaWhatsapp aria-hidden="true" />
-                Cotizar por WhatsApp
+                Cuéntanos tu proyecto
               </a>
-              <a className="text-link" href="#services">
-                Ver servicios
+              <a className="text-link" href="#projects">
+                Ver proyectos
               </a>
             </div>
-            <small>Respuesta directa. Cotización sin compromiso.</small>
+            <small>
+              No necesitas tener todo definido. Primera consulta sin compromiso.
+            </small>
           </div>
-<div className="hero-brand">            <img
-              src="/images/logos/bubolabs-logo-dark.webp"
-              alt="BuboLabs"
-              draggable="false"
-              fetchpriority="high"
-            />
-            <div className="hero-note">
-              <span>Web</span>
-              <span>Móvil</span>
-              <span>Escritorio</span>
+          <div
+            className="hero-visual"
+            aria-hidden="true"
+          >
+            <div className="dashboard-window">
+              <div className="dashboard-topbar">
+                <span />
+                <span />
+                <span />
+                <small>Panel de operación</small>
+              </div>
+              <div className="dashboard-content">
+                <div className="dashboard-sidebar">
+                  <span className="sidebar-mark" />
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="dashboard-main">
+                  <span className="dashboard-kicker">RESUMEN DEL NEGOCIO</span>
+                  <strong>Todo en un solo lugar</strong>
+                  <div className="dashboard-cards">
+                    <span>
+                      <i />
+                      Procesos
+                    </span>
+                    <span>
+                      <i />
+                      Equipo
+                    </span>
+                    <span>
+                      <i />
+                      Reportes
+                    </span>
+                  </div>
+                  <div className="dashboard-row"><i /><span /><b /></div>
+                  <div className="dashboard-row"><i /><span /><b /></div>
+                  <div className="dashboard-row"><i /><span /><b /></div>
+                </div>
+              </div>
             </div>
+            <div className="hero-note">
+              <span>Diseñado para tus procesos</span>
+              <span>Web · Móvil · Escritorio</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="trust-strip" aria-label="Cómo trabajamos">
+          <div>
+            <FaCheck aria-hidden="true" />
+            <span>Alcance y costo claros antes de empezar</span>
+          </div>
+          <div>
+            <FaCheck aria-hidden="true" />
+            <span>Comunicación directa durante el proyecto</span>
+          </div>
+          <div>
+            <FaCheck aria-hidden="true" />
+            <span>30 días de soporte después de la entrega</span>
           </div>
         </section>
 
         <section id="about" className="section section-arena">
           <div className="section-heading">
-            <span className="eyebrow eyebrow-dark">Quiénes somos</span>
-            <h2>Software con una visión clara del negocio</h2>
+            <span className="eyebrow eyebrow-dark">El reto de crecer</span>
+            <h2>Cuando el negocio crece, los procesos también deben evolucionar.</h2>
             <p>
-              Acompañamos cada proyecto con atención directa, claridad y una
-              solución diseñada para el trabajo real del negocio.
+              Si tus herramientas actuales te hacen perder tiempo o información,
+              podemos ayudarte a diseñar una solución que responda a tu forma
+              de trabajar.
             </p>
           </div>
-          <div className="about-grid">
-            {aboutCards.map((about) => {
-              const Icon = about.icon;
+          <div className="pain-grid">
+            {painPoints.map((point) => {
+              const Icon = point.icon;
               return (
-                <article className="about-card" key={about.title}>
+                <article className="pain-card" key={point.title}>
                   <Icon aria-hidden="true" />
-                  <h3>{about.title}</h3>
-                  <strong>{about.lead}</strong>
-                  <p>{about.text}</p>
+                  <h3>{point.title}</h3>
+                  <p>{point.text}</p>
                 </article>
               );
             })}
           </div>
-          <a className="text-link text-link-dark" href="#testimonials">
-            Conocer testimonios
+          <a className="text-link text-link-dark" href="#contact">
+            Hablemos de lo que quieres mejorar
+          </a>
+        </section>
+
+        <section id="projects" className="section section-sand">
+          <div className="section-heading">
+            <span className="eyebrow eyebrow-dark">Proyectos</span>
+            <h2>Soluciones digitales para negocios reales.</h2>
+            <p>
+              Conoce algunos sitios y experiencias digitales que hemos creado
+              para distintos negocios.
+            </p>
+          </div>
+          <div className="project-showcase">
+            {featuredProjects.map((project) => (
+              <article className="project-card" key={project.name}>
+                <a
+                  className="project-image-link"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visitar ${project.name}`}
+                >
+                  <img
+                    src={`/images/proyects-previews/${project.image}`}
+                    alt={`Vista previa del proyecto ${project.name}`}
+                    loading="lazy"
+                  />
+                </a>
+                <div className="project-card-copy">
+                  <span className="project-type">Sitio web</span>
+                  <h3>{project.name}</h3>
+                  <p>{project.description}</p>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visitar proyecto <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <a className="text-link text-link-dark" href="/portafolio">
+            Explorar más proyectos
+          </a>
+        </section>
+
+        <section id="solutions" className="section section-arena">
+          <div className="section-heading">
+            <span className="eyebrow eyebrow-dark">Qué podemos desarrollar</span>
+            <h2>La tecnología adecuada para el trabajo que necesitas resolver.</h2>
+            <p>
+              Partimos de tus necesidades y definimos contigo qué conviene
+              construir, integrar o mejorar.
+            </p>
+          </div>
+          <div className="solutions-grid">
+            {solutions.map((solution) => {
+              const Icon = solution.icon;
+              return (
+                <article className="solution-card" key={solution.title}>
+                  <Icon aria-hidden="true" />
+                  <h3>{solution.title}</h3>
+                  <p>{solution.text}</p>
+                </article>
+              );
+            })}
+          </div>
+          <a className="text-link text-link-dark" href="#contact">
+            Cuéntanos qué necesitas
           </a>
         </section>
 
         <section id="services" className="section section-sand">
           <div className="section-heading">
-            <span className="eyebrow eyebrow-dark">Servicios</span>
-            <h2>Una solución para cada etapa del negocio</h2>
+            <span className="eyebrow eyebrow-dark">Servicios e inversión</span>
+            <h2>Empieza con una idea clara de la inversión.</h2>
             <p>
-              Precios de entrada en USD. El costo final depende del alcance,
-              las funciones y el nivel de integración.
+              Estos son rangos iniciales en USD. El precio final se confirma
+              contigo según las funciones, el alcance y las integraciones.
             </p>
           </div>
           <div className="services-grid">
@@ -281,7 +432,7 @@ function Home() {
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                   <strong>
-                    Desde {service.price} USD
+                    Rango: {service.price} USD
                     {service.suffix || ""}
                   </strong>
                 </article>
@@ -297,9 +448,10 @@ function Home() {
         <section id="process" className="section section-petroleum">
           <div className="section-heading section-heading-light">
             <span className="eyebrow">Proceso de trabajo</span>
-            <h2>Claro desde la primera conversación</h2>
+            <h2>Un proceso claro, de la primera idea a la entrega.</h2>
             <p>
-              Definimos qué se necesita, cuánto cuesta y cuándo estará listo.
+              Primero entendemos el reto. Después definimos juntos el alcance,
+              los tiempos y la inversión.
             </p>
           </div>
           <div className="process-grid">
@@ -331,8 +483,8 @@ function Home() {
           </div>
           <div className="offer-strip">
             <p>
-              También ofrecemos hosting desde <strong>$2 USD/mes</strong> y
-              gestión de dominios.
+              Al cerrar el alcance, sabrás qué incluye el proyecto y cuánto
+              cuesta antes de comenzar.
             </p>
           </div>
         </section>
@@ -340,7 +492,7 @@ function Home() {
         <section id="testimonials" className="section section-sand">
           <div className="section-heading">
             <span className="eyebrow eyebrow-dark">Testimonios</span>
-            <h2>Clientes que ya trabajaron con nosotros</h2>
+            <h2>La experiencia de quienes ya trabajaron con nosotros.</h2>
           </div>
           <div className="testimonials-grid">
             {testimonials.map((testimonial) => {
@@ -380,9 +532,9 @@ function Home() {
             <details>
               <summary>¿Cuánto cuesta un proyecto?</summary>
               <p>
-                Los precios mostrados son rangos de entrada en USD. Confirmamos
-                el costo final después de definir funciones, alcance e
-                integraciones.
+                Los precios mostrados son rangos de entrada en USD. El costo
+                final depende de las funciones, el alcance y las integraciones
+                que definamos contigo.
               </p>
             </details>
             <details>
@@ -393,10 +545,10 @@ function Home() {
               </p>
             </details>
             <details>
-              <summary>¿Qué incluye el soporte?</summary>
+              <summary>¿Qué incluye el soporte después de la entrega?</summary>
               <p>
-                Incluimos 30 días de soporte gratuito después de la entrega para
-                ajustes menores y resolución de errores.
+                Incluimos 30 días de soporte gratis después de la entrega para
+                atender dudas y resolver errores relacionados con el proyecto.
               </p>
             </details>
             <details>
@@ -456,11 +608,11 @@ function Home() {
 
         <section id="contact" className="contact-section">
           <div className="contact-copy">
-            <span className="eyebrow">Hablemos de tu proyecto</span>
-            <h2>Cuéntanos qué proceso quieres convertir en sistema.</h2>
+            <span className="eyebrow">Tu proyecto empieza aquí</span>
+            <h2>¿Qué te gustaría mejorar en tu negocio?</h2>
             <p>
-              Escríbenos por WhatsApp para revisar tu idea y recibir una
-              cotización sin compromiso.
+              Cuéntanos qué proceso quieres resolver. Revisaremos tu idea y te
+              orientaremos sobre los siguientes pasos, sin compromiso.
             </p>
             <a
               className="button button-primary"

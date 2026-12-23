@@ -1,61 +1,73 @@
-import { useNavigate } from "react-router-dom";
-//Icons
-import { GrFormNextLink } from "react-icons/gr";
-import { FaFacebookSquare, FaInstagram, FaYoutube } from 'react-icons/fa';
-import { FaTiktok, FaWhatsapp } from 'react-icons/fa6';
-//Styles
-import '../styles/views/quickView.css';
+import { Link } from "react-router-dom";
+import { FaFacebookSquare, FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaArrowRight, FaTiktok, FaWhatsapp } from "react-icons/fa6";
+import "../styles/views/quickView.css";
 
 const externalLinks = require("../data/externalLinks.json");
 
+const socialLinks = [
+  { label: "WhatsApp", href: externalLinks.whatsapp, icon: FaWhatsapp },
+  { label: "TikTok", href: externalLinks.tiktok, icon: FaTiktok },
+  { label: "Facebook", href: externalLinks.facebook, icon: FaFacebookSquare },
+  { label: "Instagram", href: externalLinks.instagram, icon: FaInstagram },
+  { label: "YouTube", href: externalLinks.youtube, icon: FaYoutube },
+];
+
 function QuickView() {
-    const navigate = useNavigate();
+  return (
+    <main className="inicio-page">
+      <section className="inicio-card" aria-labelledby="inicio-title">
+        <header className="inicio-header">
+          <img
+            className="inicio-logo"
+            src="/images/logos/bubolabs-logo-light.webp"
+            alt="BuboLabs"
+          />
+          <span className="inicio-eyebrow">Software para negocios reales</span>
+          <h1 id="inicio-title">Tecnología que impulsa tu negocio.</h1>
+          <p>
+            Creamos sitios web, sistemas y aplicaciones para que tu negocio
+            trabaje mejor y siga creciendo.
+          </p>
+        </header>
 
-    return(
-        <>
-        
-        <main className='main-quickView'>
-            <section className="menu-container-quickView">
-                <div className="menu-header-quickView">
-                                <img src="/images/logos/bubolabs-logo-light.webp" alt="BuboLabs" />
-                                <h1>BuboLabs</h1>
-                            </div>
+        <nav className="inicio-actions" aria-label="Accesos principales">
+          <Link className="inicio-action inicio-action-primary" to="/">
+            Conoce lo que hacemos
+            <FaArrowRight aria-hidden="true" />
+          </Link>
+          <a
+            className="inicio-action inicio-action-secondary"
+            href={externalLinks.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Hablemos por WhatsApp
+            <FaArrowRight aria-hidden="true" />
+          </a>
+        </nav>
 
-                            <div className="menu-body-quickView">
-                                <div className="opt-menu-quickView" onClick={() => navigate('/')}>
-                                    <p>Ir al sitio</p>
-                                    <GrFormNextLink />
-                                </div>
-                                <div className="opt-menu-quickView" onClick={() => window.open(externalLinks.whatsapp)}>
-                                    <p>Contacto</p>
-                                    <GrFormNextLink />
-                                </div>
-                            </div>
-
-                            <div className="menu-footer-quickView">
-                                <a href={externalLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                                <FaWhatsapp size={28} className='whatsapp-icon'/>
-                                </a>
-                                <a href={externalLinks.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                                <FaTiktok size={28} className='tiktok-icon'/>
-                                </a>
-                                <a href={externalLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                                <FaFacebookSquare size={28} className='facebook-icon'/>
-                                </a>
-                                <a href={externalLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                                    <FaInstagram size={28} className='instagram-icon'/>
-                                </a>
-                                <a href={externalLinks.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                                <FaYoutube size={30} className='youtube-icon'/>
-                                </a>
-                                <p>Visítenos</p>
-                            </div>
-            </section>
-            
-        </main>
-
-        </>
-    );
+        <footer className="inicio-social">
+          <p>Síguenos y conoce nuestro trabajo</p>
+          <ul aria-label="Redes sociales">
+            {socialLinks.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                >
+                  <Icon aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </footer>
+      </section>
+    </main>
+  );
 }
 
 export default QuickView;
