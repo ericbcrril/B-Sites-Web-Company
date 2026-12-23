@@ -1,76 +1,91 @@
 {
-    
-    
+    "turisticos-becerros": {
+        "name": "Turísticos Becerros",
+        "description": "Renta de autobuses desde Guadalajara con cotización por WhatsApp, galería de unidades por capacidad y destinos frecuentes.",
+        "type": [
+            "web-site"
+        ],
+        "url": "https://turisticosbecerros.com",
+        "image": "turisticosbecerros.svg",
+        "images": [
+            "turisticosbecerros.svg",
+            "turisticosbecerros-flota.svg",
+            "turisticosbecerros-destinos.svg"
+        ]
+    },
     "elite-special-solutions": {
         "name": "Elite Special Solutions",
         "description": "Conectando empresas con talento de primer nivel en América Latina.",
-        "type": ["web-site"],
+        "type": [
+            "web-site"
+        ],
         "url": "https://elitespecialsolutions.com",
         "image": "elitespecialsolutions.webp"
     },
-
     "aurora-drive": {
         "name": "Aurora Drive AS",
         "description": "Su destino confiable para piezas de calidad y vehículos certificados.",
-        "type": ["web-site"],
+        "type": [
+            "web-site"
+        ],
         "url": "https://auroradrive.no",
         "image": "auroradrive.webp"
     },
-
     "mda-desarrollos": {
         "name": "MDA Desarrollos Arquitectónicos",
         "description": "Especializados arquitectos e ingenieros, soluciones sostenibles e innovadoras.",
-        "type": ["web-site"],
+        "type": [
+            "web-site"
+        ],
         "url": "https://mdadesarrollos.com",
         "image": "mdadesarrollos.webp"
     },
-    
     "ougan-brujo-leo": {
         "name": "Ougan Brujo Leo",
         "description": "Trabajos espirituales, respaldados por resultados comprobados.",
-        "type": ["landing-page"],
+        "type": [
+            "landing-page"
+        ],
         "url": "https://brujoleodantor.com",
         "image": "brujoleodantor.webp"
     },
-
     "intext-estudio": {
         "name": "Intext Estudio",
         "description": "Remodelamos tu hogar de forma actual, única y a bajo costo.",
-        "type": ["landing-page"],
+        "type": [
+            "landing-page"
+        ],
         "url": "https://intext-estudio.netlify.app",
         "image": "intext-estudio.webp"
     },
-
-    "turisticos-becerros": {
-        "name": "Turísticos Becerros",
-        "description": "Renta de autobuses para turismo en Guadalajara, Jalisco.",
-        "type": ["web-site"],
-        "url": "https://turisticosbecerros.com",
-        "image": "turisticosbecerros.webp"
-    },
-
     "landing-page": {
         "name": "Single WebPage (demo)",
         "description": "Landing Page para una empresa de servicios.",
-        "type": ["landing-page", "demo"],
+        "type": [
+            "landing-page",
+            "demo"
+        ],
         "url": "https://bsites-landingpage0.netlify.app",
         "image": "bsitescomp-singlewebpage.png"
     },
-
     "landing-page-el-sabor": {
         "name": "El Sabor (demo)",
         "description": "Landing Page para establecimiento de comida mexicana.",
-        "type": ["landing-page", "demo"],
+        "type": [
+            "landing-page",
+            "demo"
+        ],
         "url": "https://bsitescomp.com/portafolio/ElSabor",
         "image": "bsitescomp-elsabor.webp"
     },
-    
     "landing-page-clinica-medica": {
         "name": "Clínica Médica (demo)",
         "description": "Landing Page para consultorio médico.",
-        "type": ["landing-page", "demo"],
+        "type": [
+            "landing-page",
+            "demo"
+        ],
         "url": "https://bsitescomp.com/portafolio/Clinica",
         "image": "bsitescomp-clinica.webp"
     }
-
 }

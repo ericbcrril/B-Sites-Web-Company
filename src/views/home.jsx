@@ -25,9 +25,9 @@ const externalLinks = require("../data/externalLinks.json");
 const portfolio = require("../data/portfolio.json");
 
 const featuredProjects = [
+  portfolio["turisticos-becerros"],
   portfolio["elite-special-solutions"],
   portfolio["mda-desarrollos"],
-  portfolio["ougan-brujo-leo"],
 ];
 
 const services = [
